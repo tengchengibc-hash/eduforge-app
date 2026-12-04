@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
       - name: 生成 dist 与 PWA 资产
         run: |
-          pip install --no-cache-dir pillow
+          pip install --no-cache-dir pillow python-dotenv
           python -m eduforge.builder
           mkdir -p android_app/app/src/main/assets/www android_app/app/src/main/res/mipmap-xxxhdpi
           cp -r dist/* android_app/app/src/main/assets/www/

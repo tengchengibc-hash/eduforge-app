@@ -9,7 +9,21 @@ import re
 from typing import Any
 import urllib.request
 
-from dotenv import dotenv_values
+try:
+    from dotenv import dotenv_values
+except ImportError:  # 允许 builder 等纯静态打包模块在未安装 python-dotenv 的环境下导入
+    def dotenv_values(path: Path | str) -> dict[str, str]:
+        vals: dict[str, str] = {}
+        p = Path(path)
+        if not p.exists():
+            return vals
+        for raw in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            vals[k.strip()] = v.strip().strip('"').strip("'")
+        return vals
 
 from .schema import (
     SUBJECT_DEFAULTS,

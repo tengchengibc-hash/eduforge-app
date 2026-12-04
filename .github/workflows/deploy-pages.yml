@@ -1,8 +1,6 @@
 name: 部署 PWA 离线学习门户至 GitHub Pages
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
