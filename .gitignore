@@ -11,5 +11,3 @@ android_app/.gradle/
 android_app/app/build/
 android_app/app/src/main/assets/www/
 android_app/local.properties
-# 若本地 gh token 尚未授予 workflow 权限，先忽略工作流目录以便推送代码；执行 gh auth refresh -s workflow 后可移除下行
-.github/workflows/
