@@ -1,6 +1,7 @@
 package com.eduforge.app
 
 import android.content.Intent
+import android.media.AudioAttributes
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
@@ -21,6 +22,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var webView: WebView
     private var tts: TextToSpeech? = null
+    @Volatile
     private var isTtsReady = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +37,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         settings.domStorageEnabled = true
         settings.databaseEnabled = true
         settings.mediaPlaybackRequiresUserGesture = false
+        settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         settings.allowFileAccess = false
 
         val assetLoader = WebViewAssetLoader.Builder()
@@ -47,7 +50,12 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 view: WebView,
                 request: WebResourceRequest
             ): WebResourceResponse? {
-                return assetLoader.shouldInterceptRequest(request.url)
+                val url = request.url
+                // 仅对 appassets.androidplatform.net 本地托管路径进行资源拦截，外网 HTTPS 语音请求正常放行
+                if (url.host == "appassets.androidplatform.net") {
+                    return assetLoader.shouldInterceptRequest(url)
+                }
+                return null
             }
         }
 
@@ -69,6 +77,15 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
             isTtsReady = true
+            try {
+                tts?.setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build()
+                )
+            } catch (_: Throwable) {
+            }
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {}
                 override fun onDone(utteranceId: String?) {
@@ -82,6 +99,16 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     notifyJsDone()
                 }
             })
+        } else {
+            isTtsReady = false
+        }
+    }
+
+    private fun resolveLocale(lang: String): Locale {
+        return when {
+            lang.equals("en-GB", ignoreCase = true) -> Locale.UK
+            lang.startsWith("en", ignoreCase = true) -> Locale.US
+            else -> Locale.CHINA
         }
     }
 
@@ -96,26 +123,58 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     inner class AndroidTtsBridge {
         @JavascriptInterface
-        fun speak(text: String, lang: String, rate: Float) {
-            if (!isTtsReady || text.isBlank()) {
-                notifyJsDone()
-                return
+        fun isAvailable(lang: String): Boolean {
+            if (!isTtsReady || tts == null) return false
+            val target = resolveLocale(lang)
+            val res = tts?.isLanguageAvailable(target) ?: TextToSpeech.LANG_NOT_SUPPORTED
+            if (res >= TextToSpeech.LANG_AVAILABLE) return true
+            if (target == Locale.UK) {
+                val usRes = tts?.isLanguageAvailable(Locale.US) ?: TextToSpeech.LANG_NOT_SUPPORTED
+                return usRes >= TextToSpeech.LANG_AVAILABLE
             }
-            val locale = when {
-                lang.equals("en-GB", ignoreCase = true) -> Locale.UK
-                lang.startsWith("en", ignoreCase = true) -> Locale.US
-                else -> Locale.CHINA
+            return false
+        }
+
+        @JavascriptInterface
+        fun speak(text: String, lang: String, rate: Float): Boolean {
+            if (!isTtsReady || tts == null || text.isBlank()) {
+                return false
             }
-            tts?.language = locale
-            tts?.setSpeechRate(rate.coerceIn(0.5f, 2.0f))
-            val uid = UUID.randomUUID().toString()
-            val params = Bundle()
-            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, params, uid)
+            val target = resolveLocale(lang)
+            var langStatus = tts?.isLanguageAvailable(target) ?: TextToSpeech.LANG_NOT_SUPPORTED
+            var effectiveLocale = target
+            if (langStatus < TextToSpeech.LANG_AVAILABLE && target == Locale.UK) {
+                langStatus = tts?.isLanguageAvailable(Locale.US) ?: TextToSpeech.LANG_NOT_SUPPORTED
+                effectiveLocale = Locale.US
+            }
+            if (langStatus < TextToSpeech.LANG_AVAILABLE) {
+                return false
+            }
+            runOnUiThread {
+                try {
+                    tts?.language = effectiveLocale
+                    tts?.setSpeechRate(rate.coerceIn(0.5f, 2.0f))
+                    val uid = UUID.randomUUID().toString()
+                    val params = Bundle()
+                    val rc = tts?.speak(text, TextToSpeech.QUEUE_FLUSH, params, uid)
+                    if (rc != TextToSpeech.SUCCESS) {
+                        notifyJsDone()
+                    }
+                } catch (_: Throwable) {
+                    notifyJsDone()
+                }
+            }
+            return true
         }
 
         @JavascriptInterface
         fun stop() {
-            tts?.stop()
+            runOnUiThread {
+                try {
+                    tts?.stop()
+                } catch (_: Throwable) {
+                }
+            }
         }
 
         @JavascriptInterface

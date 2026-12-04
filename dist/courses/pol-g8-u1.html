@@ -121,7 +121,7 @@
       gap: 10px;
     }
     .voice-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .voice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .voice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
 
@@ -472,7 +472,7 @@
 
         <div class="voice-grid">
           <div class="field" id="accent-field">
-            <label class="field-label" for="voice-lang-select">朗读口音偏好</label>
+            <label class="field-label" for="voice-lang-select">朗读口音</label>
             <select id="voice-lang-select" class="select"></select>
           </div>
           <div class="field">
@@ -481,6 +481,14 @@
               <option value="0.75">0.75× 慢速精听</option>
               <option value="0.95" selected>0.95× 清晰标准</option>
               <option value="1.15">1.15× 常速流利</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="voice-engine-select">发声引擎</label>
+            <select id="voice-engine-select" class="select">
+              <option value="auto" selected>智能自动(离线+在线)</option>
+              <option value="online">高清在线真人(需联网)</option>
+              <option value="native">设备离线系统语音</option>
             </select>
           </div>
         </div>
@@ -759,7 +767,8 @@
         prefs: {
           lang: META.speechLang || "en-US",
           rate: 0.95,
-          sfx: true
+          sfx: true,
+          engine: "auto"
         },
         updatedAt: ""
       };
@@ -781,6 +790,7 @@
           if (typeof saved.prefs.lang === "string") appState.prefs.lang = saved.prefs.lang;
           if (typeof saved.prefs.rate === "number") appState.prefs.rate = saved.prefs.rate;
           if (typeof saved.prefs.sfx === "boolean") appState.prefs.sfx = saved.prefs.sfx;
+          if (typeof saved.prefs.engine === "string") appState.prefs.engine = saved.prefs.engine;
         }
       }
 
@@ -814,6 +824,7 @@
          -------------------------------------------------------------------- */
       var voices = [];
       var activeSpeakBtn = null;
+      var activeAudio = null;
       var seqPlaying = false;
       var seqQueue = [];
       var seqIdx = 0;
@@ -840,25 +851,55 @@
         return !!(window.AndroidTTS && typeof window.AndroidTTS.speak === "function");
       }
 
+      function isAndroidNativeReady(lang) {
+        if (!hasAndroidTts()) return false;
+        if (typeof window.AndroidTTS.isAvailable === "function") {
+          try {
+            return !!window.AndroidTTS.isAvailable(lang || "en-US");
+          } catch (e) {
+            return false;
+          }
+        }
+        return true;
+      }
+
       function initVoices() {
         var badge = document.getElementById("voice-badge");
         var nameEl = document.getElementById("voice-name-text");
-        if (hasAndroidTts()) {
-          badge.textContent = "安卓原生语音就绪";
+        var engineMode = appState.prefs.engine || "auto";
+        var targetLang = appState.prefs.lang || META.speechLang || "en-US";
+
+        if (engineMode === "online") {
+          badge.textContent = "在线高清语音就绪";
           badge.className = "stamp stamp-green";
-          nameEl.textContent = appState.prefs.lang;
+          nameEl.textContent = targetLang;
           return;
         }
+
+        if (hasAndroidTts()) {
+          if (isAndroidNativeReady(targetLang)) {
+            badge.textContent = "安卓离线语音就绪";
+            badge.className = "stamp stamp-green";
+            nameEl.textContent = targetLang;
+          } else {
+            badge.textContent = engineMode === "auto" ? "已自动启用在线语音" : "手机缺该语种离线语音包";
+            badge.className = engineMode === "auto" ? "stamp stamp-green" : "stamp stamp-yellow";
+            nameEl.textContent = engineMode === "auto" ? "在线高清兜底" : "建议切换智能或在线";
+          }
+          return;
+        }
+
         if (!("speechSynthesis" in window)) {
-          badge.textContent = "当前浏览器不支持语音合成";
-          badge.className = "stamp stamp-pink";
+          badge.textContent = engineMode === "auto" ? "在线高清语音就绪" : "当前环境无离线语音";
+          badge.className = engineMode === "auto" ? "stamp stamp-green" : "stamp stamp-pink";
+          nameEl.textContent = engineMode === "auto" ? "在线音频模式" : "";
           return;
         }
         voices = window.speechSynthesis.getVoices() || [];
-        var picked = pickVoice(appState.prefs.lang);
-        badge.textContent = voices.length ? "原生发音就绪" : "系统默认语音";
+        var picked = pickVoice(targetLang);
+        badge.textContent = voices.length ? "原生发音就绪" : (engineMode === "auto" ? "自动语音就绪" : "系统默认语音");
         badge.className = "stamp stamp-green";
-        nameEl.textContent = picked ? picked.name.slice(0, 22) : appState.prefs.lang;
+        nameEl.textContent = picked ? picked.name.slice(0, 22) : targetLang;
       }
 
       function setVoiceStatus(speaking, msg) {
@@ -869,12 +910,100 @@
         if (msg) txt.textContent = msg;
       }
 
+      function stopActivePlayersOnly() {
+        if (activeAudio) {
+          try { activeAudio.pause(); activeAudio.src = ""; } catch (e) {}
+          activeAudio = null;
+        }
+        if (hasAndroidTts() && typeof window.AndroidTTS.stop === "function") {
+          try { window.AndroidTTS.stop(); } catch (e) {}
+        }
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+
+      function buildOnlineVoiceUrl(text, utterLang) {
+        var trimmed = text.slice(0, 180);
+        if ((utterLang || "").toLowerCase().indexOf("zh") === 0) {
+          return "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(trimmed) + "&le=zh";
+        }
+        var t = utterLang === "en-GB" ? "1" : "2";
+        return "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(trimmed) + "&type=" + t;
+      }
+
+      function playOnlineAudio(text, utterLang, rateVal, onSuccess, onFail) {
+        var url = buildOnlineVoiceUrl(text, utterLang);
+        try {
+          var audio = new Audio(url);
+          activeAudio = audio;
+          audio.playbackRate = Math.max(0.6, Math.min(1.5, Number(rateVal) || 0.95));
+          var settled = false;
+          var failTimer = setTimeout(function () {
+            if (!settled) { settled = true; onFail(); }
+          }, 8000);
+          audio.onplaying = function () { clearTimeout(failTimer); };
+          audio.onended = function () {
+            clearTimeout(failTimer);
+            if (!settled) { settled = true; activeAudio = null; onSuccess(); }
+          };
+          audio.onerror = function () {
+            clearTimeout(failTimer);
+            if (!settled) { settled = true; activeAudio = null; onFail(); }
+          };
+          var playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () {
+              clearTimeout(failTimer);
+              if (!settled) { settled = true; activeAudio = null; onFail(); }
+            });
+          }
+        } catch (e) {
+          onFail();
+        }
+      }
+
+      function playNativeTts(text, utterLang, rateVal, onSuccess, onFail) {
+        if (hasAndroidTts()) {
+          window.__onAndroidTtsDone = onSuccess;
+          try {
+            var accepted = window.AndroidTTS.speak(text, utterLang, Number(rateVal) || 0.95);
+            if (accepted === false) {
+              window.__onAndroidTtsDone = null;
+              onFail();
+            }
+          } catch (e) {
+            window.__onAndroidTtsDone = null;
+            onFail();
+          }
+          return;
+        }
+        if (!("speechSynthesis" in window)) {
+          onFail();
+          return;
+        }
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = utterLang;
+        utter.rate = rateVal;
+        var chosen = pickVoice(utter.lang);
+        if (chosen) utter.voice = chosen;
+        var done = false;
+        utter.onend = function () { if (!done) { done = true; onSuccess(); } };
+        utter.onerror = function () { if (!done) { done = true; onFail(); } };
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          if (!done) { done = true; onFail(); }
+        }
+      }
+
       function speakText(raw, btnEl, rateOverride, onDone) {
         var text = cleanSpeechText(raw);
         if (!text) {
           if (typeof onDone === "function") onDone();
           return;
         }
+        stopActivePlayersOnly();
         if (activeSpeakBtn) {
           activeSpeakBtn.classList.remove("speaking");
           activeSpeakBtn = null;
@@ -882,6 +1011,7 @@
 
         var utterLang = appState.prefs.lang || META.speechLang || "en-US";
         var rateVal = typeof rateOverride === "number" ? rateOverride : appState.prefs.rate;
+        var engineMode = appState.prefs.engine || "auto";
 
         if (btnEl) {
           btnEl.classList.add("speaking");
@@ -890,57 +1020,61 @@
         var shortLabel = text.length > 42 ? text.slice(0, 42) + "…" : text;
 
         var finished = false;
-        function finish() {
+        function finish(errMsg) {
           if (finished) return;
           finished = true;
           if (activeSpeakBtn) {
             activeSpeakBtn.classList.remove("speaking");
             activeSpeakBtn = null;
           }
-          setVoiceStatus(false, "点击任意小喇叭即可纯正朗读");
+          setVoiceStatus(false, errMsg || "点击任意小喇叭即可纯正朗读");
           if (typeof onDone === "function") onDone();
         }
 
-        if (hasAndroidTts()) {
-          setVoiceStatus(true, "正在朗读：" + shortLabel);
-          window.__onAndroidTtsDone = finish;
-          try {
-            window.AndroidTTS.speak(text, utterLang, Number(rateVal) || 0.95);
-          } catch (e) {
-            finish();
-          }
-          return;
-        }
-
-        if (!("speechSynthesis" in window)) {
-          setVoiceStatus(false, "浏览器无语音合成引擎，可对照音标朗读：" + text.slice(0, 36));
-          finish();
-          return;
-        }
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-
-        var utter = new SpeechSynthesisUtterance(text);
-        utter.lang = utterLang;
-        utter.rate = rateVal;
-        var chosen = pickVoice(utter.lang);
-        if (chosen) utter.voice = chosen;
-
         setVoiceStatus(true, "正在朗读：" + shortLabel);
-        utter.onend = finish;
-        utter.onerror = finish;
-        window.speechSynthesis.speak(utter);
+
+        if (engineMode === "online") {
+          playOnlineAudio(text, utterLang, rateVal, function () { finish(); }, function () {
+            playNativeTts(text, utterLang, rateVal, function () { finish(); }, function () {
+              finish("在线语音暂时不可用，请检查网络连接或切回离线语音");
+            });
+          });
+          return;
+        }
+
+        if (engineMode === "native") {
+          playNativeTts(text, utterLang, rateVal, function () { finish(); }, function () {
+            finish("当前设备缺少该语种离线语音包，请将【发声引擎】切至智能或在线");
+          });
+          return;
+        }
+
+        // auto 模式：安卓或浏览器可用离线原生时直走离线，缺离线包或无原生引擎时无缝转在线真人语音
+        if (hasAndroidTts() && !isAndroidNativeReady(utterLang)) {
+          playOnlineAudio(text, utterLang, rateVal, function () { finish(); }, function () {
+            finish("未能发声：手机无离线语音包且无网络，请联网或在手机设置中下载语音数据");
+          });
+          return;
+        }
+        if (!hasAndroidTts() && !("speechSynthesis" in window)) {
+          playOnlineAudio(text, utterLang, rateVal, function () { finish(); }, function () {
+            finish("当前浏览器不支持离线语音且无法连网播放音频");
+          });
+          return;
+        }
+
+        playNativeTts(text, utterLang, rateVal, function () { finish(); }, function () {
+          playOnlineAudio(text, utterLang, rateVal, function () { finish(); }, function () {
+            finish("语音播报受限，请检查媒体音量或网络连接");
+          });
+        });
       }
 
       function stopAllSpeech() {
         seqPlaying = false;
         updateSeqBtn();
         renderVocabGrid();
-        if (hasAndroidTts() && typeof window.AndroidTTS.stop === "function") {
-          try { window.AndroidTTS.stop(); } catch (e) {}
-        }
-        if ("speechSynthesis" in window) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
+        stopActivePlayersOnly();
         if (activeSpeakBtn) {
           activeSpeakBtn.classList.remove("speaking");
           activeSpeakBtn = null;
@@ -1888,6 +2022,7 @@
         populateHeaderAndFilters();
 
         document.getElementById("voice-rate-select").value = String(appState.prefs.rate || 0.95);
+        document.getElementById("voice-engine-select").value = String(appState.prefs.engine || "auto");
         document.getElementById("btn-toggle-sfx").textContent = appState.prefs.sfx ? "反馈音效：开" : "反馈音效：关";
 
         initVoices();
@@ -1902,6 +2037,11 @@
         });
         document.getElementById("voice-rate-select").addEventListener("change", function (ev) {
           appState.prefs.rate = parseFloat(ev.target.value) || 0.95;
+          saveProgress();
+        });
+        document.getElementById("voice-engine-select").addEventListener("change", function (ev) {
+          appState.prefs.engine = ev.target.value || "auto";
+          initVoices();
           saveProgress();
         });
         document.getElementById("btn-test-voice").addEventListener("click", function (ev) {

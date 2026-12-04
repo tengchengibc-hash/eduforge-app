@@ -5,8 +5,10 @@ __pycache__/
 *.bak
 workspace/library/
 *.pdf
-*.docx
 *.doc
+*.apkx
+*.doc
+*.apk
 android_app/.gradle/
 android_app/app/build/
 android_app/app/src/main/assets/www/
