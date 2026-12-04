@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "courseId": "eng-g8-u8",
+    "title": "八年级英语上册 Unit 8 核心词汇与语法特训",
+    "subtitle": "聚焦Unit 8人际沟通与交往核心词汇音标切分、If条件句逻辑门及完形拼写",
+    "subject": "english",
+    "stage": "初中",
+    "grade": "八年级上 · 英语",
+    "speechLang": "en-US",
+    "altSpeechLang": "en-GB",
+    "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P87-P97)",
+    "updatedAt": "2026-12-04T12:14:25"
+  },
+  "units": [
+    {
+      "id": "u8",
+      "name": "Unit 8 Communication and Skills",
+      "pageRange": "P87-P97"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-001",
+      "unitId": "u8",
+      "page": 130,
+      "term": "communication",
+      "phonetic": "/kəˌmjuːnɪˈkeɪʃn/",
+      "syllables": "com·mu·ni·ca·tion",
+      "pos": "n.",
+      "meaning": "表达；交流",
+      "anchor": "动词 communicate + -ion 后缀构成名词；注意重音在第四音节 -ca- 上",
+      "example": "Good communication skills are key to success in life.",
+      "exampleCn": "良好的沟通技巧是人生成功的关键。",
+      "speechText": "communication. Good communication skills are key to success in life.",
+      "tags": [
+        "高频",
+        "核心词汇",
+        "音标与音节"
+      ]
+    },
+    {
+      "id": "item-002",
+      "unitId": "u8",
+      "page": 130,
+      "term": "argue",
+      "phonetic": "/ˈɑːɡjuː/",
+      "syllables": "ar·gue",
+      "pos": "v.",
+      "meaning": "争论；争吵",
+      "anchor": "固定搭配：argue with sb (与某人争论)；名词形式为 argument",
+      "example": "If you want to solve the argument, perhaps you should talk about the situation.",
+      "exampleCn": "如果你想解决这场争端，也许你应该和你的朋友谈谈情况。",
+      "speechText": "argue. If you want to solve the argument, perhaps you should talk about the situation.",
+      "tags": [
+        "高频",
+        "核心词汇",
+        "短语搭配"
+      ]
+    },
+    {
+      "id": "item-003",
+      "unitId": "u8",
+      "page": 130,
+      "term": "face-to-face",
+      "phonetic": "/ˌfeɪs tə ˈfeɪs/",
+      "syllables": "face-to-face",
+      "pos": "adj. / adv.",
+      "meaning": "面对面的(地)",
+      "anchor": "复合形容词/副词，常用于修饰 communication 或 meet 动作",
+      "example": "When we meet face to face, our body language and voice help others understand us.",
+      "exampleCn": "当我们面对面交谈时，我们的肢体语言和声音能帮助别人更好地理解我们的意思。",
+      "speechText": "face-to-face. When we meet face to face, our body language and voice help others understand us.",
+      "tags": [
+        "高频",
+        "核心短语"
+      ]
+    },
+    {
+      "id": "item-004",
+      "unitId": "u8",
+      "page": 130,
+      "term": "make up",
+      "phonetic": "/meɪk ʌp/",
+      "syllables": "make up",
+      "pos": "v. phr.",
+      "meaning": "与……言归于好；化妆；编造",
+      "anchor": "与 sb 连用表示和好（make up with sb），注意语境推断多义词",
+      "example": "My brother and I often have fights, but we always make up soon after.",
+      "exampleCn": "我和我弟弟经常吵架，但我们很快就会言归于好。",
+      "speechText": "make up. My brother and I often have fights, but we always make up soon after.",
+      "tags": [
+        "核心短语",
+        "一词多义"
+      ]
+    },
+    {
+      "id": "item-005",
+      "unitId": "u8",
+      "page": 130,
+      "term": "nervous",
+      "phonetic": "/ˈnɜːvəs/",
+      "syllables": "ner·vous",
+      "pos": "adj.",
+      "meaning": "担忧的；焦虑的；胆怯的",
+      "anchor": "常作表语或定语，与 be nervous about 搭配使用",
+      "example": "If you are sure about your choice, you don't have to worry or feel nervous.",
+      "exampleCn": "如果你对自己的选择很确定，就不必担心或感到紧张。",
+      "speechText": "nervous. If you are sure about your choice, you don't have to worry or feel nervous.",
+      "tags": [
+        "高频",
+        "情感形容词"
+      ]
+    },
+    {
+      "id": "item-006",
+      "unitId": "u8",
+      "page": 131,
+      "term": "benefit",
+      "phonetic": "/ˈbenɪfɪt/",
+      "syllables": "ben·e·fit",
+      "pos": "v. & n.",
+      "meaning": "对……有用；使受益；益处",
+      "anchor": "固定搭配：benefit from... (从……中获益)",
+      "example": "If you can spare the time to give a speech, we are sure the students will benefit a lot.",
+      "exampleCn": "如果你能抽出时间做演讲，我们确信学生们会受益匪浅。",
+      "speechText": "benefit. If you can spare the time to give a speech, we are sure the students will benefit a lot.",
+      "tags": [
+        "语法搭配",
+        "核心动词"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "title": "If条件句语法逻辑门 (First Conditional)",
+      "desc": "探索主句与从句的时态配合规律",
+      "controls": [
+        {
+          "key": "clauseType",
+          "label": "条件状语从句时态",
+          "options": [
+            "一般现在时 (Present Simple)",
+            "一般将来时 (Future Simple)"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "clauseType": "一般现在时 (Present Simple)"
+          },
+          "formula": "If + 主语 + 一般现在时, 主语 + will + 动词原形",
+          "explanation": "在以 if 引导的真实条件句中，如果从句表示将来的动作或状态，从句通常用一般现在时态表将来，主句用一般将来时（主将从现）。",
+          "example": "If it doesn't rain tomorrow, we'll go for a picnic.",
+          "pitfall": "切忌在 if 从句中直接使用 will 表将来，必须用一般现在时替代！"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-001",
+      "type": "choice",
+      "prompt": "If it ____ rain tomorrow, we will go for a picnic in the park.",
+      "options": [
+        "won't",
+        "doesn't",
+        "don't",
+        "isn't"
+      ],
+      "answer": "doesn't",
+      "hint": "注意主将从现原则，主句是 will go，if 从句主语是 it。",
+      "explanation": "if 引导的条件状语从句中遵循“主将从现”原则，主语 it 是第三人称单数，否定形式应用 doesn't。",
+      "itemId": "item-006",
+      "speechText": "If it ____ rain tomorrow, we will go for a picnic in the park."
+    },
+    {
+      "id": "quiz-002",
+      "type": "choice",
+      "prompt": "My brother and I often argue, but we always ____ soon after.",
+      "options": [
+        "make up",
+        "worry about",
+        "show around",
+        "give up"
+      ],
+      "answer": "make up",
+      "hint": "根据上下文语境，虽然吵架了，但很快会和好。",
+      "explanation": "make up 意为“言归于好”，符合语境中兄弟吵架后很快和好的逻辑。",
+      "itemId": "item-004",
+      "speechText": "My brother and I often argue, but we always ____ soon after."
+    },
+    {
+      "id": "quiz-003",
+      "type": "dictation",
+      "prompt": "请拼写“表达；交流”的英语名词形式：",
+      "speechText": "communication",
+      "answer": "communication",
+      "acceptableAnswers": [
+        "communication"
+      ],
+      "hint": "以 -cation 结尾的名词，读音为 /kəˌmjuːnɪˈkeɪʃn/",
+      "explanation": "核心黑体词 communication，注意中间双写m及后缀 -cation 的正确拼写。",
+      "itemId": "item-001"
+    },
+    {
+      "id": "quiz-004",
+      "type": "dictation",
+      "prompt": "请拼写“争论；争吵”的动词：",
+      "speechText": "argue",
+      "answer": "argue",
+      "acceptableAnswers": [
+        "argue"
+      ],
+      "hint": "四字母动词，以字母 e 结尾",
+      "explanation": "argue 为常考动词，其音标为 /ˈɑːɡjuː/。",
+      "itemId": "item-002"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-001",
+      "title": "Unit 8 核心短语与释义配对",
+      "pairs": [
+        {
+          "left": "make up",
+          "right": "与……言归于好"
+        },
+        {
+          "left": "right away",
+          "right": "立即；马上"
+        },
+        {
+          "left": "show... around",
+          "right": "领某人参观"
+        },
+        {
+          "left": "benefit from",
+          "right": "从……中获益"
+        }
+      ]
+    }
+  ]
+}

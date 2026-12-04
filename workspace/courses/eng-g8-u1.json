@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "courseId": "eng-g8-u1",
+    "title": "八年级英语上册 Unit 1 核心词汇与语法特训",
+    "subtitle": "聚焦Unit 1假期活动与不定代词，全面掌握核心黑体词、音标音节与语法逻辑",
+    "subject": "english",
+    "stage": "初中",
+    "grade": "八年级上 · 英语",
+    "speechLang": "en-US",
+    "altSpeechLang": "en-GB",
+    "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P10-P20)",
+    "updatedAt": "2026-12-04T12:09:58"
+  },
+  "units": [
+    {
+      "id": "u1",
+      "name": "Unit 1 Happy Holiday",
+      "pageRange": "P10-P20"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-001",
+      "unitId": "u1",
+      "page": 120,
+      "term": "ancient",
+      "phonetic": "/ˈeɪnʃənt/",
+      "syllables": "an·cient",
+      "pos": "adj.",
+      "meaning": "古代的；古老的",
+      "anchor": "词根记忆：anc(前代、古老) + ient(形容词后缀)；常修饰building, town等名词。",
+      "example": "The tour guide told us the ancient tower was over 1,000 years old.",
+      "exampleCn": "导游告诉我们那座古老的塔有一千多年的历史了。",
+      "speechText": "ancient. The tour guide told us the ancient tower was over 1,000 years old.",
+      "tags": [
+        "高频",
+        "核心",
+        "黑体词"
+      ]
+    },
+    {
+      "id": "item-002",
+      "unitId": "u1",
+      "page": 120,
+      "term": "landscape",
+      "phonetic": "/ˈlændskeɪp/",
+      "syllables": "land·scape",
+      "pos": "n.",
+      "meaning": "风景；景色",
+      "anchor": "复合词记忆：land(陆地、风景) + scape(风景画、景色)，指广阔的自然风光。",
+      "example": "The landscape there was amazing.",
+      "exampleCn": "那里的风景太迷人了。",
+      "speechText": "landscape. The landscape there was amazing.",
+      "tags": [
+        "高频",
+        "黑体词"
+      ]
+    },
+    {
+      "id": "item-003",
+      "unitId": "u1",
+      "page": 120,
+      "term": "vacation",
+      "phonetic": "/vəˈkeɪʃn/",
+      "syllables": "va·ca·tion",
+      "pos": "n.",
+      "meaning": "假期；度假",
+      "anchor": "美式英语中常用词，与British English中的holiday同义。go on vacation(去度假)。",
+      "example": "Where did you go on holiday/vacation?",
+      "exampleCn": "你度假去哪里了？",
+      "speechText": "vacation. Where did you go on holiday or vacation?",
+      "tags": [
+        "核心",
+        "黑体词"
+      ]
+    },
+    {
+      "id": "item-004",
+      "unitId": "u1",
+      "page": 120,
+      "term": "fantastic",
+      "phonetic": "/fænˈtæstɪk/",
+      "syllables": "fan·tas·tic",
+      "pos": "adj.",
+      "meaning": "极好的；吸引人的",
+      "anchor": "形容词后缀-tic，表示极高赞誉，常用于描述假期体验或天气等。",
+      "example": "Peter: It was fantastic.",
+      "exampleCn": "彼得：棒极了。",
+      "speechText": "fantastic. It was fantastic.",
+      "tags": [
+        "高频",
+        "黑体词"
+      ]
+    },
+    {
+      "id": "item-005",
+      "unitId": "u1",
+      "page": 120,
+      "term": "breath",
+      "phonetic": "/breθ/",
+      "syllables": "breath",
+      "pos": "n.",
+      "meaning": "呼吸的空气；一口气",
+      "anchor": "固定搭配：take sb.'s breath away (令人惊叹；让人叹绝)。注意与动词breathe区分。",
+      "example": "It is! It just took my breath away.",
+      "exampleCn": "确实是！简直让我惊叹不已。",
+      "speechText": "breath. It just took my breath away.",
+      "tags": [
+        "高频",
+        "黑体词",
+        "固定搭配"
+      ]
+    },
+    {
+      "id": "item-006",
+      "unitId": "u1",
+      "page": 120,
+      "term": "especially",
+      "phonetic": "/ɪˈspeʃəli/",
+      "syllables": "es·pe·cial·ly",
+      "pos": "adv.",
+      "meaning": "尤其；特别",
+      "anchor": "副词，用来强调某一特定的人、事物或情况。",
+      "example": "Everything tasted good, especially the steamed chicken soup.",
+      "exampleCn": "每样东西都很好吃，尤其是汽锅鸡。",
+      "speechText": "especially. Everything tasted good, especially the steamed chicken soup.",
+      "tags": [
+        "高频",
+        "黑体词"
+      ]
+    },
+    {
+      "id": "item-007",
+      "unitId": "u1",
+      "page": 120,
+      "term": "indefinite pronouns",
+      "phonetic": "/ɪnˈdefɪnət ˈprəʊnaʊnz/",
+      "syllables": "in·def·i·nite pro·nouns",
+      "pos": "n.",
+      "meaning": "不定代词",
+      "anchor": "语法逻辑门：复合不定代词(someone, anything, nowhere等)被形容词修饰时，形容词必须后置(something interesting)。",
+      "example": "Did you do anything interesting on your holiday?",
+      "exampleCn": "你假期里做了什么有趣的事吗？",
+      "speechText": "indefinite pronouns. Did you do anything interesting on your holiday?",
+      "tags": [
+        "语法核心",
+        "高频"
+      ]
+    },
+    {
+      "id": "item-008",
+      "unitId": "u1",
+      "page": 120,
+      "term": "remind",
+      "phonetic": "/rɪˈmaɪnd/",
+      "syllables": "re·mind",
+      "pos": "v.",
+      "meaning": "提醒；使想起",
+      "anchor": "常用结构：remind sb. to do sth. (提醒某人做某事) 或 remind sb. of sth. (使某人想起某事)。",
+      "example": "Please remind me to take my passport before I leave.",
+      "exampleCn": "请提醒我在离开前带上护照。",
+      "speechText": "remind. Please remind me to take my passport before I leave.",
+      "tags": [
+        "高频",
+        "黑体词",
+        "语法固定搭配"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "title": "复合不定代词(Indefinite Pronouns)实验室",
+      "desc": "探究 some-/any-/no-/every- 与 -body/-one/-thing 的组合规则及形容词后置规律",
+      "controls": [
+        {
+          "key": "pronounType",
+          "label": "代词应用语境",
+          "options": [
+            "肯定句/希望得到肯定回答",
+            "否定句/疑问句",
+            "完全否定",
+            "全体全称"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "pronounType": "肯定句/希望得到肯定回答"
+          },
+          "formula": "some- 系列 (someone, something, somewhere)",
+          "explanation": "用于肯定句中，或在疑问句中希望得到肯定回答(如 Did you go anywhere interesting? Yes, I went somewhere nice.)",
+          "example": "I met someone interesting.",
+          "pitfall": "误在常规疑问句中用someone而不用anyone。"
+        },
+        {
+          "when": {
+            "pronounType": "否定句/疑问句"
+          },
+          "formula": "any- 系列 (anyone, anything, anywhere)",
+          "explanation": "通常用于否定句和一般疑问句中。",
+          "example": "I didn't go anywhere special.",
+          "pitfall": "注意形容词必须放在不定代词之后(anything interesting，而不是interesting anything)。"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-001",
+      "type": "choice",
+      "prompt": "The mountain scenery was so beautiful that it took my ____ away!",
+      "options": [
+        "breath",
+        "landscape",
+        "victory",
+        "square"
+      ],
+      "answer": "breath",
+      "hint": "考察固定搭配 take sb's breath away",
+      "explanation": "句意：山景太美了，简直让我惊叹不已！take one's breath away意为“令人惊叹，让人叹绝”。",
+      "itemId": "item-005",
+      "speechText": "The mountain scenery was so beautiful that it took my ____ away!"
+    },
+    {
+      "id": "quiz-002",
+      "type": "choice",
+      "prompt": "Did you do ____ interesting on your holiday? — No, ____ special.",
+      "options": [
+        "anything; nothing",
+        "something; anything",
+        "anything; something",
+        "nothing; anything"
+      ],
+      "answer": "anything; nothing",
+      "hint": "一般疑问句用any系列，简短回答用no系列",
+      "explanation": "一般疑问句中用anything，否定回答用nothing special表示“没什么特别的”。",
+      "itemId": "item-007",
+      "speechText": "Did you do ____ interesting on your holiday? — No, ____ special."
+    },
+    {
+      "id": "quiz-003",
+      "type": "choice",
+      "prompt": "Please remind me ____ my passport before I leave.",
+      "options": [
+        "take",
+        "to take",
+        "taking",
+        "took"
+      ],
+      "answer": "to take",
+      "hint": "remind sb. to do sth.",
+      "explanation": "remind sb. to do sth.是固定搭配，意为“提醒某人做某事”。",
+      "itemId": "item-008",
+      "speechText": "Please remind me ____ my passport before I leave."
+    },
+    {
+      "id": "quiz-004",
+      "type": "choice",
+      "prompt": "Everything tasted good, ____ the steamed chicken soup.",
+      "options": [
+        "ancient",
+        "especially",
+        "easily",
+        "peace"
+      ],
+      "answer": "especially",
+      "hint": "意为“尤其，特别”",
+      "explanation": "especially作副词，用于突出强调某一事物。句意：每样东西都很好吃，尤其是汽锅鸡。",
+      "itemId": "item-006",
+      "speechText": "Everything tasted good, ____ the steamed chicken soup."
+    },
+    {
+      "id": "quiz-005",
+      "type": "dictation",
+      "prompt": "听写黑体词：极好的；吸引人的",
+      "speechText": "fantastic",
+      "answer": "fantastic",
+      "acceptableAnswers": [
+        "fantastic"
+      ],
+      "hint": "以f开头的9个字母形容词",
+      "explanation": "注意双写t的拼写：f-a-n-t-a-s-t-i-c。",
+      "itemId": "item-004"
+    },
+    {
+      "id": "quiz-006",
+      "type": "dictation",
+      "prompt": "听写短语：令人惊叹；让人叹绝（四个词）",
+      "speechText": "take my breath away",
+      "answer": "take my breath away",
+      "acceptableAnswers": [
+        "take one's breath away",
+        "take sb's breath away",
+        "take my breath away"
+      ],
+      "hint": "动词短语，与breath有关",
+      "explanation": "核心短语：take sb's breath away。",
+      "itemId": "item-005"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-001",
+      "title": "Unit 1 核心黑体词义精准连线",
+      "pairs": [
+        {
+          "left": "ancient",
+          "right": "古代的；古老的"
+        },
+        {
+          "left": "landscape",
+          "right": "风景；景色"
+        },
+        {
+          "left": "fantastic",
+          "right": "极好的；吸引人的"
+        },
+        {
+          "left": "especially",
+          "right": "尤其；特别"
+        },
+        {
+          "left": "remind",
+          "right": "提醒；使想起"
+        }
+      ]
+    }
+  ]
+}

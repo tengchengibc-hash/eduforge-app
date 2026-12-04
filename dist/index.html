@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EduForge">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>EduForge · 全科移动复习与手机造课中心</title>
+  <style>
+    :root {
+      --bg: #f6f3eb;
+      --surface: #ffffff;
+      --surface-warm: #efe9da;
+      --yellow: #ffe800;
+      --ink: #1e1e24;
+      --muted: #4b5563;
+      --blue: #1d4ed8;
+      --pink: #e11d48;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --pink-soft: #ffe4e6;
+      --border: 2px solid var(--ink);
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-sm: 2px 2px 0 var(--ink);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(30,30,36,0.08) 1px, transparent 1.2px);
+      background-size: 8px 8px;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 14px 56px; display: grid; gap: 16px; }
+    .hero {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero h1 { margin: 6px 0 4px; font-size: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 900; color: var(--blue); text-shadow: 3px 2px 0 rgba(225,29,72,0.75); }
+    .stamp { display: inline-flex; padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--yellow); }
+    .stamp-green { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .nav-tab.active { background: var(--blue); color: #fff; box-shadow: var(--shadow-sm); }
+    .toolbar {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      min-height: 38px;
+      padding: 6px 12px;
+      border: var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--blue); color: #fff; }
+    .input, .select, .textarea {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      font-size: 14px;
+      width: 100%;
+    }
+    .textarea { min-height: 120px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; resize: vertical; }
+    .search { min-height: 42px; padding: 6px 12px; border: var(--border); border-radius: 4px; min-width: 220px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 var(--blue);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:nth-child(even) { box-shadow: 4px 4px 0 var(--pink); }
+    .card h2 { margin: 0; font-size: 1.12rem; color: var(--ink); }
+    .card-sub { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .progress-box {
+      background: var(--surface-warm);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .actions { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: var(--border);
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .btn-primary { flex: 1; background: var(--yellow); }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-pink { background: var(--pink); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-copy { background: var(--surface-warm); }
+    .hidden { display: none !important; }
+    .forge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
+    .status-box { padding: 10px 12px; border: var(--border); border-radius: 6px; background: var(--surface-warm); font-weight: 700; font-size: 13.5px; }
+    .status-box.ok { background: var(--green-soft); border-color: var(--green); color: #065f46; }
+    .status-box.err { background: var(--pink-soft); border-color: var(--pink); color: #9f1239; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <span class="stamp">EduForge 双合一移动版</span>
+        <h1>全科互动复习与手机造课舱</h1>
+        <p style="margin:0;color:var(--muted);font-size:13.5px;">支持完全离线刷题、原生语音朗读、本地错题本及手机免 Key 导入新课</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-blue hidden" id="btn-install-pwa">安装到手机桌面</button>
+        <div style="font-size:13px;font-weight:700;color:var(--blue);" id="portal-summary"></div>
+      </div>
+    </header>
+
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" id="tab-courses">全部复习课程</button>
+      <button type="button" class="nav-tab" id="tab-mobile-forge">手机造课 / 导入新课</button>
+    </div>
+
+    <!-- 视图 1：课程列表 -->
+    <div id="view-courses" style="display:grid;gap:16px;">
+      <section class="toolbar">
+        <div class="row">
+          <div class="chips" id="stage-chips"></div>
+          <input type="search" id="portal-search" class="search" placeholder="搜索课程标题、年级或教材来源…">
+        </div>
+        <div class="chips" id="subject-chips"></div>
+      </section>
+      <main class="grid" id="course-grid"></main>
+    </div>
+
+    <!-- 视图 2：手机免 Key 造课 / 导入工作台 -->
+    <section id="view-mobile-forge" class="toolbar hidden">
+      <div>
+        <h2 style="margin:0;font-size:1.15rem;">手机端免 Key 造课中心（离线持久存于本机）</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">无需电脑后端：复制提示词发给手机版 NotebookLM / 豆包 / ChatGPT，把生成的课程 JSON 粘回这里即可立即用全套 6 大模式刷题听读。</p>
+      </div>
+
+      <div class="status-box" id="m-status">就绪：粘贴课文/笔记生成提示词，或直接导入已有课程 JSON。</div>
+
+      <div class="forge-grid">
+        <div>
+          <label style="font-size:12px;font-weight:700;" for="m-stage">学段</label>
+          <select id="m-stage" class="select">
+            <option value="小学">小学</option>
+            <option value="初中" selected>初中</option>
+            <option value="高中">高中</option>
+            <option value="大学考证">大学考证</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;" for="m-subject">学科</label>
+          <select id="m-subject" class="select">
+            <option value="english" selected>英语</option>
+            <option value="chinese">语文</option>
+            <option value="stem">数理化</option>
+            <option value="humanities">政史地</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;" for="m-grade">年级/专题</label>
+          <input id="m-grade" class="input" value="八年级上">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;" for="m-title">课程标题</label>
+          <input id="m-title" class="input" placeholder="如：九年级 Unit 1 重点特训">
+        </div>
+      </div>
+
+      <div>
+        <label style="font-size:12px;font-weight:700;" for="m-source">1. 粘贴课本拍照文字或笔记原文（可选，可直接去外部 AI 选源文件）</label>
+        <textarea id="m-source" class="textarea" placeholder="将手机拍照识别的课本段落、生词表或古诗原文粘贴到这里…"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btn-m-prompt">生成并复制标准造课提示词</button>
+        <label class="btn" style="cursor:pointer;">
+          <span>从手机文件导入 (.json)</span>
+          <input type="file" id="m-file-json" accept=".json,application/json" style="display:none;">
+        </label>
+      </div>
+
+      <div>
+        <label style="font-size:12px;font-weight:700;" for="m-json">2. 将 AI 返回的课程 JSON 粘贴到下方并保存至手机本机</label>
+        <textarea id="m-json" class="textarea" placeholder='粘贴 AI 返回的 JSON 数据（支持带 ```json 代码块），点击下方按钮即刻入库学习'></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-pink" id="btn-m-import">校验并保存到手机课表</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="eduforge-portal-data" type="application/json">[{"courseId": "chn-g8-u1", "title": "八年级语文上册 第一单元·活动探究新闻阅读", "subtitle": "精准把握新闻六要素、体裁特征与核心字词读音释义", "subject": "chinese", "stage": "初中", "grade": "八年级上 · 语文", "sourceDoc": "语文_八年级上册_人教版.pdf (PDF P8-P29)", "updatedAt": "2026-12-04T12:06:47", "itemCount": 12, "quizCount": 8, "href": "courses/chn-g8-u1.html"}, {"courseId": "chn-g8-u2", "title": "八年级语文上册 第二单元·人物传记与光辉品格", "subtitle": "聚焦单元课文生字词、经典人物刻画与细节描写，全面掌握传记散文复习要点", "subject": "chinese", "stage": "初中", "grade": "八年级上 · 语文", "sourceDoc": "语文_八年级上册_人教版.pdf (PDF P30-P67)", "updatedAt": "2026-12-04T12:07:05", "itemCount": 8, "quizCount": 4, "href": "courses/chn-g8-u2.html"}, {"courseId": "chn-g8-u3", "title": "八年级语文上册 第三单元·山水文言与唐诗五首", "subtitle": "聚焦经典山水游记与唐诗宋词，掌握重点文言实词、句式及名篇默写", "subject": "chinese", "stage": "初中", "grade": "八年级上 · 语文", "sourceDoc": "语文_八年级上册_人教版.pdf (PDF P68-P89)", "updatedAt": "2026-12-04T12:07:30", "itemCount": 14, "quizCount": 9, "href": "courses/chn-g8-u3.html"}, {"courseId": "chn-g8-u4", "title": "八年级语文上册 第四单元·散文情思与生命礼赞", "subtitle": "聚焦单元重点字词与核心意象，深度剖析《背影》《白杨礼赞》《散文二篇》《昆明的雨》的文学魅力与复习考点", "subject": "chinese", "stage": "初中", "grade": "八年级上 · 语文", "sourceDoc": "语文_八年级上册_人教版.pdf (PDF P90-P113)", "updatedAt": "2026-12-04T12:07:48", "itemCount": 8, "quizCount": 6, "href": "courses/chn-g8-u4.html"}, {"courseId": "chn-g8-u5", "title": "八年级语文上册 第五单元·说明文与中国建筑桥梁", "subtitle": "精准把握说明对象特征，体会说明方法与语言准确性", "subject": "chinese", "stage": "初中", "grade": "八年级上 · 语文", "sourceDoc": "语文_八年级上册_人教版.pdf (PDF P114-P149)", "updatedAt": "2026-12-04T12:08:11", "itemCount": 6, "quizCount": 4, "href": "courses/chn-g8-u5.html"}, {"courseId": "chn-g8-u6", "title": "八年级语文上册 第六单元·孟子愚公与诗词五首", "subtitle": "聚焦《孟子》三章、愚公移山、细柳营与诗词五首的重点名句、通假字与实词演变", "subject": "chinese", "stage": "初中", "grade": "八年级上 · 语文", "sourceDoc": "语文_八年级上册_人教版.pdf (PDF P150-P174)", "updatedAt": "2026-12-04T12:08:34", "itemCount": 12, "quizCount": 8, "href": "courses/chn-g8-u6.html"}, {"courseId": "eng-g8-u1", "title": "八年级英语上册 Unit 1 核心词汇与语法特训", "subtitle": "聚焦Unit 1假期活动与不定代词，全面掌握核心黑体词、音标音节与语法逻辑", "subject": "english", "stage": "初中", "grade": "八年级上 · 英语", "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P10-P20)", "updatedAt": "2026-12-04T12:09:58", "itemCount": 8, "quizCount": 6, "href": "courses/eng-g8-u1.html"}, {"courseId": "eng-g8-u2", "title": "八年级英语上册 Unit 2 核心词汇与语法特训", "subtitle": "聚焦居家家务短语、礼貌请求(can/could)与形容词副词比较级结构", "subject": "english", "stage": "初中", "grade": "八年级上 · 英语", "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P21-P38)", "updatedAt": "2026-12-04T12:10:16", "itemCount": 10, "quizCount": 6, "href": "courses/eng-g8-u2.html"}, {"courseId": "eng-g8-u3", "title": "八年级英语上册 Unit 3 核心词汇与语法特训", "subtitle": "精准锁定高频黑体词、音标音节与比较级最高级语法逻辑门", "subject": "english", "stage": "初中", "grade": "八年级上 · 英语", "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P39-P42)", "updatedAt": "2026-12-04T12:20:05", "itemCount": 8, "quizCount": 6, "href": "courses/eng-g8-u3.html"}, {"courseId": "eng-g8-u4", "title": "八年级英语上册 Unit 4 核心词汇与语法特训", "subtitle": "精准掌握Unit 4动植物科普形容词最高级与Unit 5烹饪祈使句及顺序副词", "subject": "english", "stage": "初中", "grade": "八年级上 · 英语", "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P43-P53)", "updatedAt": "2026-12-04T12:13:19", "itemCount": 7, "quizCount": 4, "href": "courses/eng-g8-u4.html"}, {"courseId": "eng-g8-u5", "title": "八年级英语上册 Unit 5 核心词汇与语法特训", "subtitle": "聚焦食物与烹饪、未来计划与感叹句、一般将来时态的重难点攻克", "subject": "english", "stage": "初中", "grade": "八年级上 · 英语", "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P54-P64)", "updatedAt": "2026-12-04T12:13:34", "itemCount": 8, "quizCount": 6, "href": "courses/eng-g8-u5.html"}, {"courseId": "eng-g8-u6", "title": "八年级英语上册 Unit 6 核心词汇与语法特训", "subtitle": "精准掌握新学期目标规划、未来预测及一般将来时核心考点", "subject": "english", "stage": "初中", "grade": "八年级上 · 英语", "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P65-P75)", "updatedAt": "2026-12-04T12:13:48", "itemCount": 8, "quizCount": 4, "href": "courses/eng-g8-u6.html"}, {"courseId": "eng-g8-u7", "title": "八年级英语上册 Unit 7 核心词汇与语法特训", "subtitle": "聚焦机器人与未来预测、条件状语从句及对话交际技巧", "subject": "english", "stage": "初中", "grade": "八年级上 · 英语", "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P76-P86)", "updatedAt": "2026-12-04T12:14:10", "itemCount": 8, "quizCount": 4, "href": "courses/eng-g8-u7.html"}, {"courseId": "eng-g8-u8", "title": "八年级英语上册 Unit 8 核心词汇与语法特训", "subtitle": "聚焦Unit 8人际沟通与交往核心词汇音标切分、If条件句逻辑门及完形拼写", "subject": "english", "stage": "初中", "grade": "八年级上 · 英语", "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P87-P97)", "updatedAt": "2026-12-04T12:14:25", "itemCount": 6, "quizCount": 4, "href": "courses/eng-g8-u8.html"}, {"courseId": "his-g8-u1", "title": "八年级历史上册 第一单元·中国开始沦为半殖民地半封建社会", "subtitle": "聚焦鸦片战争、第二次鸦片战争与太平天国运动的核心史实、条约内容及历史影响", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 历史", "sourceDoc": "中国历史八年级上册（人教版）.pdf (PDF P7-P27)", "updatedAt": "2026-12-04T12:21:05", "itemCount": 10, "quizCount": 7, "href": "courses/his-g8-u1.html"}, {"courseId": "his-g8-u2", "title": "八年级历史上册 第二单元·早期现代化初步探索与民族危机", "subtitle": "聚焦洋务运动、甲午中日战争、戊戌变法、八国联军侵华及四大不平等条约的核心考点互动复习", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 历史", "sourceDoc": "中国历史八年级上册（人教版）.pdf (PDF P28-P51)", "updatedAt": "2026-12-04T12:18:17", "itemCount": 6, "quizCount": 6, "href": "courses/his-g8-u2.html"}, {"courseId": "his-g8-u3", "title": "八年级历史上册 第三单元·资产阶级民主革命与中华民国建立", "subtitle": "聚焦中国同盟会、辛亥革命、中华民国成立与北洋军阀割据的重难点复习", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 历史", "sourceDoc": "中国历史八年级上册（人教版）.pdf (PDF P52-P69)", "updatedAt": "2026-12-04T12:18:35", "itemCount": 9, "quizCount": 9, "href": "courses/his-g8-u3.html"}, {"courseId": "his-g8-u4", "title": "八年级历史上册 第四单元·新民主主义革命的兴起", "subtitle": "重点复习五四运动、中国共产党诞生、早期工人运动及国共合作历史脉络", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 历史", "sourceDoc": "中国历史八年级上册（人教版）.pdf (PDF P70-P83)", "updatedAt": "2026-12-04T12:18:55", "itemCount": 8, "quizCount": 9, "href": "courses/his-g8-u4.html"}, {"courseId": "his-g8-u5", "title": "八年级历史上册 第五单元·国共合作到农村革命根据地建立", "subtitle": "紧扣北伐战争、南昌起义、井冈山道路与红军长征核心考点", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 历史", "sourceDoc": "中国历史八年级上册（人教版）.pdf (PDF P84-P101)", "updatedAt": "2026-12-04T12:19:17", "itemCount": 8, "quizCount": 6, "href": "courses/his-g8-u5.html"}, {"courseId": "his-g8-u6", "title": "八年级历史上册 第六单元·中华民族的抗日战争", "subtitle": "核心聚焦九一八、西安事变、七七事变、双战场及抗战胜利的伟大历史意义", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 历史", "sourceDoc": "中国历史八年级上册（人教版）.pdf (PDF P102-P125)", "updatedAt": "2026-12-04T12:19:36", "itemCount": 8, "quizCount": 8, "href": "courses/his-g8-u6.html"}, {"courseId": "his-g8-u7", "title": "八年级历史上册 第七单元·人民解放战争", "subtitle": "聚焦重庆谈判、三大战役与渡江战役，掌握近代史核心考点与复习方法", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 历史", "sourceDoc": "中国历史八年级上册（人教版）.pdf (PDF P126-P150)", "updatedAt": "2026-12-04T12:19:51", "itemCount": 9, "quizCount": 7, "href": "courses/his-g8-u7.html"}, {"courseId": "pol-g8-u1", "title": "八年级道法上册 第一单元·走进社会生活", "subtitle": "聚焦社会化、亲社会行为、网络改变世界与营造清朗网络空间核心考点", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 道法", "sourceDoc": "道德与法治_八年级上册_人教版.pdf (PDF P8-P31)", "updatedAt": "2026-12-04T12:08:54", "itemCount": 9, "quizCount": 7, "href": "courses/pol-g8-u1.html"}, {"courseId": "pol-g8-u2", "title": "八年级道法上册 第二单元·维护社会秩序", "subtitle": "紧扣社会规则、文明有礼、诚实守信、友善待人与树立法治观念的核心考点与互动复习", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 道法", "sourceDoc": "道德与法治_八年级上册_人教版.pdf (PDF P32-P63)", "updatedAt": "2026-12-04T12:09:09", "itemCount": 6, "quizCount": 8, "href": "courses/pol-g8-u2.html"}, {"courseId": "pol-g8-u3", "title": "八年级道法上册 第三单元·勇担社会责任", "subtitle": "重点掌握珍视自由、践行平等、维护公平正义与积极承担社会责任的核心观点", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 道法", "sourceDoc": "道德与法治_八年级上册_人教版.pdf (PDF P64-P91)", "updatedAt": "2026-12-04T12:09:28", "itemCount": 12, "quizCount": 6, "href": "courses/pol-g8-u3.html"}, {"courseId": "pol-g8-u4", "title": "八年级道法上册 第四单元·维护国家利益", "subtitle": "聚焦国家利益至上、国防军队建设与总体国家安全观的核心考点互动复习", "subject": "humanities", "stage": "初中", "grade": "八年级上 · 道法", "sourceDoc": "道德与法治_八年级上册_人教版.pdf (PDF P92-P122)", "updatedAt": "2026-12-04T12:09:46", "itemCount": 6, "quizCount": 6, "href": "courses/pol-g8-u4.html"}]</script>
+  <script>
+    (function () {
+      "use strict";
+      var raw = document.getElementById("eduforge-portal-data");
+      var BUILTIN_COURSES = JSON.parse(raw ? raw.textContent : "[]");
+      var CUSTOM_KEY = "eduforge_custom_courses";
+      var SUBJECT_NAMES = { english: "英语", chinese: "语文", stem: "数理化", humanities: "政史地" };
+      var SUBJECT_LANGS = { english: ["en-US", "en-GB"], chinese: ["zh-CN", "zh-CN"], stem: ["zh-CN", "zh-CN"], humanities: ["zh-CN", "zh-CN"] };
+      var STAGES = ["全部", "小学", "初中", "高中", "大学考证"];
+      var SUBJECTS = ["all", "english", "chinese", "stem", "humanities"];
+      var filter = { stage: "全部", subject: "all", q: "" };
+      var deferredPrompt = null;
+
+      function el(tag, cls, txt) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (txt !== undefined && txt !== null) n.textContent = String(txt);
+        return n;
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        setTimeout(function () { t.style.display = "none"; }, 2600);
+      }
+
+      function setMobileStatus(msg, ok) {
+        var box = document.getElementById("m-status");
+        box.textContent = msg;
+        box.className = "status-box" + (ok === true ? " ok" : ok === false ? " err" : "");
+      }
+
+      function loadCustomMap() {
+        try {
+          var obj = JSON.parse(window.localStorage.getItem(CUSTOM_KEY) || "{}");
+          return obj && typeof obj === "object" ? obj : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveCustomMap(obj) {
+        window.localStorage.setItem(CUSTOM_KEY, JSON.stringify(obj));
+      }
+
+      function getAllCourses() {
+        var customMap = loadCustomMap();
+        var customList = Object.keys(customMap).map(function (cid) {
+          var c = customMap[cid];
+          var m = c.meta || {};
+          return {
+            courseId: cid,
+            title: m.title || cid,
+            subtitle: m.subtitle || "手机端本地导入课程",
+            subject: m.subject || "english",
+            stage: m.stage || "初中",
+            grade: m.grade || "自建课程",
+            sourceDoc: m.sourceDoc || "手机本地导入",
+            itemCount: Array.isArray(c.items) ? c.items.length : 0,
+            quizCount: Array.isArray(c.quizzes) ? c.quizzes.length : 0,
+            href: "player.html?customId=" + encodeURIComponent(cid),
+            isCustom: true
+          };
+        });
+        return customList.concat(BUILTIN_COURSES);
+      }
+
+      function readCourseProgress(courseId) {
+        try {
+          var rawProg = window.localStorage.getItem("eduforge_progress_" + courseId);
+          return rawProg ? JSON.parse(rawProg) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function extractJsonFromText(rawText) {
+        var txt = String(rawText || "").trim();
+        var fence = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fence) txt = fence[1].trim();
+        var s = txt.indexOf("{");
+        var e = txt.lastIndexOf("}");
+        if (s === -1 || e <= s) throw new Error("未找到有效的 JSON 对象边界 { ... }");
+        return JSON.parse(txt.slice(s, e + 1));
+      }
+
+      function normalizeCustomCourse(parsed) {
+        if (!parsed || typeof parsed !== "object") throw new Error("课程 JSON 必须为对象");
+        var meta = parsed.meta && typeof parsed.meta === "object" ? parsed.meta : {};
+        var title = String(meta.title || document.getElementById("m-title").value || "").trim();
+        if (!title) throw new Error("课程缺少 meta.title，请在上方填写课程标题或补全 JSON");
+        var items = Array.isArray(parsed.items) ? parsed.items : [];
+        var quizzes = Array.isArray(parsed.quizzes) ? parsed.quizzes : [];
+        if (!items.length && !quizzes.length) throw new Error("课程至少需包含 1 条知识点 (items) 或 1 道测验 (quizzes)");
+        var subj = String(meta.subject || document.getElementById("m-subject").value || "english").toLowerCase();
+        var langs = SUBJECT_LANGS[subj] || ["zh-CN", "zh-CN"];
+        var rawId = String(meta.courseId || "").replace(/[^a-zA-Z0-9_-]/g, "-").replace(/^-+|-+$/g, "");
+        if (!rawId) rawId = "custom-" + Date.now().toString(36);
+        parsed.schemaVersion = "1.0";
+        parsed.meta = {
+          courseId: rawId,
+          title: title,
+          subtitle: String(meta.subtitle || "手机端免 Key 导入课程"),
+          subject: subj,
+          stage: String(meta.stage || document.getElementById("m-stage").value || "初中"),
+          grade: String(meta.grade || document.getElementById("m-grade").value || "自建"),
+          speechLang: String(meta.speechLang || langs[0]),
+          altSpeechLang: String(meta.altSpeechLang || langs[1]),
+          sourceDoc: String(meta.sourceDoc || "手机本地导入"),
+          updatedAt: new Date().toISOString()
+        };
+        parsed.units = Array.isArray(parsed.units) && parsed.units.length ? parsed.units : [{ id: "u1", name: title, pageRange: "自建" }];
+        parsed.items = items.map(function (it, idx) {
+          return {
+            id: it.id || ("item-" + (idx + 1)),
+            unitId: it.unitId || "u1",
+            page: Number(it.page) || 1,
+            term: String(it.term || it.word || ""),
+            phonetic: String(it.phonetic || it.ipa || ""),
+            syllables: String(it.syllables || it.term || ""),
+            pos: String(it.pos || ""),
+            meaning: String(it.meaning || it.definition || ""),
+            anchor: String(it.anchor || it.stem || ""),
+            example: String(it.example || ""),
+            exampleCn: String(it.exampleCn || it.exampleZh || ""),
+            speechText: String(it.speechText || it.term || ""),
+            tags: Array.isArray(it.tags) ? it.tags : []
+          };
+        });
+        parsed.labs = Array.isArray(parsed.labs) ? parsed.labs : [];
+        parsed.quizzes = quizzes;
+        parsed.matches = Array.isArray(parsed.matches) ? parsed.matches : [];
+        return parsed;
+      }
+
+      function renderChips() {
+        var sBox = document.getElementById("stage-chips");
+        var subBox = document.getElementById("subject-chips");
+        sBox.innerHTML = "";
+        subBox.innerHTML = "";
+        STAGES.forEach(function (st) {
+          var b = el("button", "chip" + (filter.stage === st ? " active" : ""), st);
+          b.type = "button";
+          b.addEventListener("click", function () { filter.stage = st; renderChips(); renderGrid(); });
+          sBox.appendChild(b);
+        });
+        SUBJECTS.forEach(function (sb) {
+          var label = sb === "all" ? "全部学科" : (SUBJECT_NAMES[sb] || sb);
+          var b = el("button", "chip" + (filter.subject === sb ? " active" : ""), label);
+          b.type = "button";
+          b.addEventListener("click", function () { filter.subject = sb; renderChips(); renderGrid(); });
+          subBox.appendChild(b);
+        });
+      }
+
+      function renderGrid() {
+        var all = getAllCourses();
+        var grid = document.getElementById("course-grid");
+        grid.innerHTML = "";
+        var q = filter.q.trim().toLowerCase();
+        var filtered = all.filter(function (c) {
+          if (filter.stage !== "全部" && c.stage !== filter.stage) return false;
+          if (filter.subject !== "all" && c.subject !== filter.subject) return false;
+          if (q) {
+            var hay = [c.title, c.subtitle, c.grade, c.sourceDoc].join(" ").toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("portal-summary").textContent = "共 " + all.length + " 门课 · 显示 " + filtered.length + " 门";
+
+        if (!filtered.length) {
+          grid.appendChild(el("div", "card", "暂无符合筛选条件的课程，请切换学段或学科。"));
+          return;
+        }
+
+        filtered.forEach(function (c) {
+          var card = el("article", "card");
+          var badgeRow = el("div", "");
+          badgeRow.style.display = "flex";
+          badgeRow.style.gap = "6px";
+          badgeRow.style.flexWrap = "wrap";
+          badgeRow.appendChild(el("span", "stamp", (c.stage || "") + " · " + (c.grade || "")));
+          badgeRow.appendChild(el("span", "stamp", SUBJECT_NAMES[c.subject] || c.subject));
+          if (c.isCustom) badgeRow.appendChild(el("span", "stamp stamp-green", "手机自建"));
+          card.appendChild(badgeRow);
+
+          card.appendChild(el("h2", "", c.title));
+          card.appendChild(el("p", "card-sub", c.subtitle || c.sourceDoc || ""));
+
+          var prog = readCourseProgress(c.courseId);
+          var pBox = el("div", "progress-box");
+          if (prog) {
+            var mLen = Array.isArray(prog.masteredIds) ? prog.masteredIds.length : 0;
+            var errLen = (Array.isArray(prog.mistakeItemIds) ? prog.mistakeItemIds.length : 0) + (Array.isArray(prog.mistakeQuizIds) ? prog.mistakeQuizIds.length : 0);
+            pBox.appendChild(el("span", "", "已掌握 " + mLen + "/" + c.itemCount));
+            pBox.appendChild(el("span", "", "错题 " + errLen + " · 积分 " + (prog.score || 0)));
+          } else {
+            pBox.appendChild(el("span", "", "知识点 " + c.itemCount + " 条 · 测验 " + c.quizCount + " 题"));
+            pBox.appendChild(el("span", "", "尚未开始"));
+          }
+          card.appendChild(pBox);
+
+          var acts = el("div", "actions");
+          var go = el("a", "btn btn-primary", "进入复习与刷题 →");
+          go.href = c.href;
+          acts.appendChild(go);
+
+          if (c.isCustom) {
+            var delBtn = el("button", "btn", "删");
+            delBtn.type = "button";
+            delBtn.addEventListener("click", function () {
+              var m = loadCustomMap();
+              delete m[c.courseId];
+              saveCustomMap(m);
+              renderGrid();
+              showToast("已删除手机自建课程：" + c.title);
+            });
+            acts.appendChild(delBtn);
+          } else {
+            var copyBtn = el("button", "btn btn-copy", "分享");
+            copyBtn.type = "button";
+            copyBtn.addEventListener("click", function () {
+              var fullUrl = new URL(c.href, window.location.href).href;
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullUrl).then(function () {
+                  showToast("已复制课程直达链接！");
+                });
+              } else {
+                showToast("课程路径：" + c.href);
+              }
+            });
+            acts.appendChild(copyBtn);
+          }
+
+          card.appendChild(acts);
+          grid.appendChild(card);
+        });
+      }
+
+      function buildMobilePrompt() {
+        var stage = document.getElementById("m-stage").value;
+        var subj = document.getElementById("m-subject").value;
+        var grade = document.getElementById("m-grade").value.trim();
+        var title = document.getElementById("m-title").value.trim() || (stage + grade + (SUBJECT_NAMES[subj] || "") + "复习课");
+        var src = document.getElementById("m-source").value.trim() || "{请根据我提供的课本/笔记提取}";
+        var langs = SUBJECT_LANGS[subj] || ["zh-CN", "zh-CN"];
+        return [
+          "请严格依据下方教材原文，为【" + stage + " · " + grade + " · " + (SUBJECT_NAMES[subj] || subj) + "】生成一份纯 JSON 互动复习课程包（禁止输出任何多余解释）：",
+          "{\"schemaVersion\":\"1.0\",\"meta\":{\"courseId\":\"custom-course\",\"title\":\"" + title + "\",\"subtitle\":\"核心知识点与交互测验\",\"subject\":\"" + subj + "\",\"stage\":\"" + stage + "\",\"grade\":\"" + grade + "\",\"speechLang\":\"" + langs[0] + "\",\"altSpeechLang\":\"" + langs[1] + "\"},\"units\":[{\"id\":\"u1\",\"name\":\"" + title + "\"}],\"items\":[{\"id\":\"item-001\",\"unitId\":\"u1\",\"page\":1,\"term\":\"词条/名句\",\"phonetic\":\"音标/拼音\",\"syllables\":\"音节/断句\",\"pos\":\"词性\",\"meaning\":\"中文释义\",\"anchor\":\"记忆锚点/公式\",\"example\":\"典型例句\",\"exampleCn\":\"例句翻译\",\"speechText\":\"朗读原文\"}],\"labs\":[{\"id\":\"lab-001\",\"title\":\"规律逻辑门\",\"controls\":[{\"key\":\"c1\",\"label\":\"条件\",\"options\":[\"A\",\"B\"]}],\"rules\":[{\"when\":{\"c1\":\"A\"},\"formula\":\"规律\",\"explanation\":\"解析\",\"example\":\"例句\",\"pitfall\":\"易错提示\"}]}],\"quizzes\":[{\"id\":\"quiz-001\",\"type\":\"choice\",\"prompt\":\"题干\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"A\",\"hint\":\"线索\",\"explanation\":\"解析\"},{\"id\":\"quiz-002\",\"type\":\"dictation\",\"prompt\":\"默写题干\",\"speechText\":\"朗读\",\"answer\":\"答案\",\"acceptableAnswers\":[\"答案\"],\"explanation\":\"解析\"}],\"matches\":[{\"id\":\"match-001\",\"title\":\"核心配对\",\"pairs\":[{\"left\":\"左侧\",\"right\":\"右侧\"}]}]}",
+          "=== 教材或笔记内容 ===",
+          src
+        ].join("\n\n");
+      }
+
+      function importCustomJsonText(rawText) {
+        var parsed = extractJsonFromText(rawText);
+        var norm = normalizeCustomCourse(parsed);
+        var map = loadCustomMap();
+        map[norm.meta.courseId] = norm;
+        saveCustomMap(map);
+        setMobileStatus("导入成功！《" + norm.meta.title + "》已保存至本机（知识点 " + norm.items.length + " 条 / 测验 " + norm.quizzes.length + " 题），正为您切换至课表…", true);
+        renderGrid();
+        setTimeout(function () {
+          document.getElementById("tab-courses").click();
+        }, 700);
+      }
+
+      // Tab 切换
+      var tabCourses = document.getElementById("tab-courses");
+      var tabForge = document.getElementById("tab-mobile-forge");
+      var viewCourses = document.getElementById("view-courses");
+      var viewForge = document.getElementById("view-mobile-forge");
+      tabCourses.addEventListener("click", function () {
+        tabCourses.classList.add("active"); tabForge.classList.remove("active");
+        viewCourses.classList.remove("hidden"); viewForge.classList.add("hidden");
+      });
+      tabForge.addEventListener("click", function () {
+        tabForge.classList.add("active"); tabCourses.classList.remove("active");
+        viewForge.classList.remove("hidden"); viewCourses.classList.add("hidden");
+      });
+
+      document.getElementById("btn-m-prompt").addEventListener("click", function () {
+        var p = buildMobilePrompt();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(p).then(function () {
+            setMobileStatus("标准造课提示词已复制到剪贴板！请切换去手机豆包 / NotebookLM 粘贴发送并取回 JSON。", true);
+          }).catch(function () {
+            document.getElementById("m-json").value = p;
+            setMobileStatus("已将提示词填入下方文本框，请全选复制发送给 AI。", true);
+          });
+        } else {
+          document.getElementById("m-json").value = p;
+          setMobileStatus("已将提示词填入下方文本框，请全选复制发送给 AI。", true);
+        }
+      });
+
+      document.getElementById("btn-m-import").addEventListener("click", function () {
+        try {
+          importCustomJsonText(document.getElementById("m-json").value);
+        } catch (err) {
+          setMobileStatus("导入失败：" + err.message, false);
+        }
+      });
+
+      document.getElementById("m-file-json").addEventListener("change", function (ev) {
+        var f = ev.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            importCustomJsonText(String(reader.result || ""));
+          } catch (err) {
+            setMobileStatus("文件解析失败：" + err.message, false);
+          }
+        };
+        reader.readAsText(f, "utf-8");
+        ev.target.value = "";
+      });
+
+      document.getElementById("portal-search").addEventListener("input", function (ev) {
+        filter.q = ev.target.value;
+        renderGrid();
+      });
+
+      // PWA 注册与安装引导
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById("btn-install-pwa").classList.remove("hidden");
+      });
+      document.getElementById("btn-install-pwa").addEventListener("click", function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () {
+          deferredPrompt = null;
+          document.getElementById("btn-install-pwa").classList.add("hidden");
+        });
+      });
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+
+      renderChips();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

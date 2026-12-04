@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "courseId": "eng-g8-u7",
+    "title": "八年级英语上册 Unit 7 核心词汇与语法特训",
+    "subtitle": "聚焦机器人与未来预测、条件状语从句及对话交际技巧",
+    "subject": "english",
+    "stage": "初中",
+    "grade": "八年级上 · 英语",
+    "speechLang": "en-US",
+    "altSpeechLang": "en-GB",
+    "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P76-P86)",
+    "updatedAt": "2026-12-04T12:14:10"
+  },
+  "units": [
+    {
+      "id": "u7",
+      "name": "Unit 7 When Tomorrow Comes",
+      "pageRange": "P76-P79"
+    },
+    {
+      "id": "u8",
+      "name": "Unit 8 Let's Communicate!",
+      "pageRange": "P80-P86"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-001",
+      "unitId": "u7",
+      "page": 76,
+      "term": "prediction",
+      "phonetic": "/prɪˈdɪkʃn/",
+      "syllables": "pre·dic·tion",
+      "pos": "n.",
+      "meaning": "预测；预言",
+      "anchor": "动词 predict + -ion 后缀构成名词",
+      "example": "Here are a few of my predictions.",
+      "exampleCn": "这里有我的一些预测。",
+      "speechText": "prediction, /prɪˈdɪkʃn/, n. 预测；预言. Here are a few of my predictions.",
+      "tags": [
+        "高频",
+        "核心",
+        "名词"
+      ]
+    },
+    {
+      "id": "item-002",
+      "unitId": "u7",
+      "page": 76,
+      "term": "take over",
+      "phonetic": "/teɪk ˈəʊvə(r)/",
+      "syllables": "take o·ver",
+      "pos": "v. phr.",
+      "meaning": "接替；接管；接收",
+      "anchor": "固定短语：take(拿/取) + over(越过/接管)",
+      "example": "Robots will take over most jobs of today.",
+      "exampleCn": "机器人将接管当今的大多数工作。",
+      "speechText": "take over, /teɪk ˈəʊvə(r)/, v. phr. 接替；接管. Robots will take over most jobs of today.",
+      "tags": [
+        "高频",
+        "短语"
+      ]
+    },
+    {
+      "id": "item-003",
+      "unitId": "u7",
+      "page": 77,
+      "term": "possible",
+      "phonetic": "/ˈpɒsəbl/",
+      "syllables": "pos·si·ble",
+      "pos": "adj.",
+      "meaning": "可能的；合理的",
+      "anchor": "反义词为 impossible (im- 否定前缀)",
+      "example": "It is important for young students to develop skills that will be valuable in the future.",
+      "exampleCn": "对年轻学生来说，培养未来有价值的技能是很重要的。",
+      "speechText": "possible, /ˈpɒsəbl/, adj. 可能的；合理的.",
+      "tags": [
+        "核心",
+        "形容词"
+      ]
+    },
+    {
+      "id": "item-004",
+      "unitId": "u7",
+      "page": 77,
+      "term": "influence",
+      "phonetic": "/ˈɪnfluəns/",
+      "syllables": "in·flu·ence",
+      "pos": "v. & n.",
+      "meaning": "影响；对……起作用",
+      "anchor": "既可作动词也可作名词，常考 have an influence on...",
+      "example": "Asimov's ideas about robots influenced many sci-fi writers.",
+      "exampleCn": "阿西莫夫关于机器人的想法影响了许多科幻作家。",
+      "speechText": "influence, /ˈɪnfluəns/, v. & n. 影响. Asimov's ideas about robots influenced many sci-fi writers.",
+      "tags": [
+        "高频",
+        "动词"
+      ]
+    },
+    {
+      "id": "item-005",
+      "unitId": "u7",
+      "page": 77,
+      "term": "challenging",
+      "phonetic": "/ˈtʃælɪndʒɪŋ/",
+      "syllables": "chal·leng·ing",
+      "pos": "adj.",
+      "meaning": "挑战性的",
+      "anchor": "challenge (n./v. 挑战) + -ing 形容词后缀",
+      "example": "While some jobs may go away, people will focus on more challenging and difficult tasks.",
+      "exampleCn": "虽然有些工作可能会消失，但人们会专注于更具挑战性和困难的任务。",
+      "speechText": "challenging, /ˈtʃælɪndʒɪŋ/, adj. 挑战性的.",
+      "tags": [
+        "核心",
+        "形容词"
+      ]
+    },
+    {
+      "id": "item-006",
+      "unitId": "u7",
+      "page": 78,
+      "term": "come true",
+      "phonetic": "/kʌm truː/",
+      "syllables": "come true",
+      "pos": "v. phr.",
+      "meaning": "实现；成真",
+      "anchor": "不及物动词短语，主语通常是梦想(dream/wish)，无被动语态",
+      "example": "I believe these dreams will come true as long as I study hard.",
+      "exampleCn": "我相信只要我努力学习，这些梦想就会实现。",
+      "speechText": "come true, /kʌm truː/, v. phr. 实现. I believe these dreams will come true as long as I study hard.",
+      "tags": [
+        "高频",
+        "短语"
+      ]
+    },
+    {
+      "id": "item-007",
+      "unitId": "u8",
+      "page": 81,
+      "term": "talk face to face",
+      "phonetic": "/tɔːk feɪs tuː feɪs/",
+      "syllables": "talk face to face",
+      "pos": "v. phr.",
+      "meaning": "面对面交谈",
+      "anchor": "face to face 作状语，表示交流方式",
+      "example": "A face-to-face talk usually works the best.",
+      "exampleCn": "面对面的谈话通常效果最好。",
+      "speechText": "talk face to face, /tɔːk feɪs tuː feɪs/, v. phr. 面对面交谈.",
+      "tags": [
+        "高频",
+        "交际"
+      ]
+    },
+    {
+      "id": "item-008",
+      "unitId": "u8",
+      "page": 84,
+      "term": "if-clause",
+      "phonetic": "/ɪf klɔːz/",
+      "syllables": "if clause",
+      "pos": "grammar",
+      "meaning": "条件状语从句（主将从现）",
+      "anchor": "主句用一般将来时，if引导的条件状语从句用一般现在时（主将从现）",
+      "example": "If you want to solve the problem, a face-to-face talk usually works the best.",
+      "exampleCn": "如果你想解决问题，面对面的谈话通常效果最好。",
+      "speechText": "if-clause, 条件状语从句。If you want to solve the problem, a face-to-face talk usually works the best.",
+      "tags": [
+        "语法",
+        "核心"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "title": "if 条件状语从句时态实验室",
+      "desc": "探究 if 引导的条件状语从句中主句与从句的时态配合规律",
+      "controls": [
+        {
+          "key": "clauseType",
+          "label": "从句动作时态",
+          "options": [
+            "一般现在时 (do/does)",
+            "一般将来时 (will do)"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "clauseType": "一般现在时 (do/does)"
+          },
+          "formula": "If + 主语 + 一般现在时, 主语 + 一般将来时 (will do) / 情态动词 / 祈使句",
+          "explanation": "在真实条件状语从句中，遵循“主将从现”原则，即 if 从句用一般现在时表将来。",
+          "example": "If the rehearsal ends at 7:00 p.m., I'll pick you up.",
+          "pitfall": "切忌在 if 从句中直接使用 will，如误用 If it will rain... 属语法错误。"
+        },
+        {
+          "when": {
+            "clauseType": "一般将来时 (will do)"
+          },
+          "formula": "Error! if 从句不能直接用 will 表将来",
+          "explanation": "条件状语从句中不能出现 will，必须用一般现在时态替代。",
+          "example": "If it rains tomorrow, we will stay at home. (正确)",
+          "pitfall": "误写为 If it will rain tomorrow... 是中国学生常见错题。"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-001",
+      "type": "choice",
+      "prompt": "If you ____ hard from now on, your dream of being an artist will come true one day.",
+      "options": [
+        "study",
+        "will study",
+        "studied",
+        "are studying"
+      ],
+      "answer": "study",
+      "hint": "注意 if 引导的条件状语从句的时态规则：主将从现。",
+      "explanation": "在 if 引导的条件状语从句中，若主句用一般将来时（will come true），从句应用一般现在时表示将来。主语为 you，动词用原形 study。",
+      "itemId": "item-008",
+      "speechText": "If you ____ hard from now on, your dream of being an artist will come true one day."
+    },
+    {
+      "id": "quiz-002",
+      "type": "choice",
+      "prompt": "Asimov's creative ideas about robots ____ many sci-fi writers in the 20th century.",
+      "options": [
+        "influence",
+        "influences",
+        "influenced",
+        "influencing"
+      ],
+      "answer": "influenced",
+      "hint": "根据时间状语 in the 20th century 判断句子时态。",
+      "explanation": "句子描述的是过去发生的事情，应用一般过去时，故选 influenced。",
+      "itemId": "item-004",
+      "speechText": "Asimov's creative ideas about robots ____ many sci-fi writers in the 20th century."
+    },
+    {
+      "id": "quiz-003",
+      "type": "dictation",
+      "prompt": "听写核心词汇：预测、预言",
+      "speechText": "prediction",
+      "answer": "prediction",
+      "acceptableAnswers": [
+        "prediction"
+      ],
+      "hint": "以 pre- 开头的名词，意为预测",
+      "explanation": "名词 prediction 由 predict 变化而来，注意后缀 -tion 的拼写。",
+      "itemId": "item-001"
+    },
+    {
+      "id": "quiz-004",
+      "type": "dictation",
+      "prompt": "听写核心短语：实现、成真",
+      "speechText": "come true",
+      "answer": "come true",
+      "acceptableAnswers": [
+        "come true"
+      ],
+      "hint": "两个单词构成的动词短语，常用于梦想实现",
+      "explanation": "come true 意为实现，通常以梦想(dream)作主语。",
+      "itemId": "item-006"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-001",
+      "title": "Unit 7-8 核心短语与释义连线",
+      "pairs": [
+        {
+          "left": "take over",
+          "right": "接替；接管"
+        },
+        {
+          "left": "come true",
+          "right": "实现；成真"
+        },
+        {
+          "left": "talk face to face",
+          "right": "面对面交谈"
+        },
+        {
+          "left": "find out",
+          "right": "查明；弄清"
+        }
+      ]
+    }
+  ]
+}

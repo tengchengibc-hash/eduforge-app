@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "courseId": "eng-g8-u3",
+    "title": "八年级英语上册 Unit 3 核心词汇与语法特训",
+    "subtitle": "精准锁定高频黑体词、音标音节与比较级最高级语法逻辑门",
+    "subject": "english",
+    "stage": "初中",
+    "grade": "八年级上 · 英语",
+    "speechLang": "en-US",
+    "altSpeechLang": "en-GB",
+    "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P39-P42)",
+    "updatedAt": "2026-12-04T12:20:05"
+  },
+  "units": [
+    {
+      "id": "u3",
+      "name": "Unit 3 Personal Growth & Comparison",
+      "pageRange": "P39"
+    },
+    {
+      "id": "u4",
+      "name": "Unit 4 Amazing Plants and Animals",
+      "pageRange": "P40-P43"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-001",
+      "unitId": "u3",
+      "page": 122,
+      "term": "borrow",
+      "phonetic": "/ˈbɒrəʊ/",
+      "syllables": "BOR·row",
+      "pos": "v.",
+      "meaning": "借；借入",
+      "anchor": "常与介词 from 连用，构成 borrow sth. from sb.（向某人借某物），注意与 lend（借出）区分",
+      "example": "Can I borrow your pen from you?",
+      "exampleCn": "我能向你借支笔吗？",
+      "speechText": "borrow, Can I borrow your pen?",
+      "tags": [
+        "高频",
+        "核心动词"
+      ]
+    },
+    {
+      "id": "item-002",
+      "unitId": "u3",
+      "page": 122,
+      "term": "treasure",
+      "phonetic": "/ˈtreʒə(r)/",
+      "syllables": "TREA·sure",
+      "pos": "n. & v.",
+      "meaning": "n. 宝物；财富 v. 珍视",
+      "anchor": "词根记忆：treasure hunt（寻宝游戏），引申为珍视、珍惜美好事物",
+      "example": "We should treasure our friendship.",
+      "exampleCn": "我们应当珍视我们的友谊。",
+      "speechText": "treasure, We should treasure our friendship.",
+      "tags": [
+        "高频",
+        "名词动词兼类"
+      ]
+    },
+    {
+      "id": "item-003",
+      "unitId": "u3",
+      "page": 123,
+      "term": "compare",
+      "phonetic": "/kəmˈpeə(r)/",
+      "syllables": "COM·PARE",
+      "pos": "v.",
+      "meaning": "比较；对比",
+      "anchor": "常见搭配：compare A with B（把A和B进行比较），名词形式为 comparison",
+      "example": "Let's compare your answers with mine.",
+      "exampleCn": "让我们把你的答案和我的对比一下。",
+      "speechText": "compare, Let's compare your answers.",
+      "tags": [
+        "高频",
+        "核心动词"
+      ]
+    },
+    {
+      "id": "item-004",
+      "unitId": "u3",
+      "page": 123,
+      "term": "opinion",
+      "phonetic": "/əˈpɪnjən/",
+      "syllables": "O·PIN·ION",
+      "pos": "n.",
+      "meaning": "看法；意见",
+      "anchor": "固定短语：in one's opinion（依某人看），常用于表达个人观点",
+      "example": "In my opinion, being different is a good thing.",
+      "exampleCn": "依我来看，与众不同是一件好事。",
+      "speechText": "opinion, In my opinion, being different is a good thing.",
+      "tags": [
+        "高频",
+        "观点表达"
+      ]
+    },
+    {
+      "id": "item-005",
+      "unitId": "u4",
+      "page": 41,
+      "term": "heaviest",
+      "phonetic": "/ˈheviɪst/",
+      "syllables": "HEAV·I·EST",
+      "pos": "adj.",
+      "meaning": "最重的（heavy 的最高级）",
+      "anchor": "辅音字母加y结尾的形容词，变最高级时改y为i加-est：heavy -> heaviest",
+      "example": "The blue whale is the heaviest animal in the world.",
+      "exampleCn": "蓝鲸是世界上最重的动物。",
+      "speechText": "heaviest, The blue whale is the heaviest animal.",
+      "tags": [
+        "最高级",
+        "语法重点"
+      ]
+    },
+    {
+      "id": "item-006",
+      "unitId": "u4",
+      "page": 43,
+      "term": "population",
+      "phonetic": "/ˌpɒpjuˈleɪʃn/",
+      "syllables": "POP·U·LA·TION",
+      "pos": "n.",
+      "meaning": "人口；全体居民",
+      "anchor": "询问人口多少用 what，不用 how many；修饰人口多寡用 large 或 small",
+      "example": "What is the population of China?",
+      "exampleCn": "中国的人口是多少？",
+      "speechText": "population, What is the population of China?",
+      "tags": [
+        "高频名词",
+        "常考句型"
+      ]
+    },
+    {
+      "id": "item-007",
+      "unitId": "u4",
+      "page": 43,
+      "term": "almost",
+      "phonetic": "/ˈɔːlməʊst/",
+      "syllables": "AL·MOST",
+      "pos": "adv.",
+      "meaning": "差不多；几乎",
+      "anchor": "易混辨析：almost 可与 not, never, all 等词连用，但 most 不能直接作副词表差不多",
+      "example": "Some bamboo can grow almost one metre in one day.",
+      "exampleCn": "有些竹子一天之内几乎能长一米。",
+      "speechText": "almost, Some bamboo can grow almost one metre in one day.",
+      "tags": [
+        "高频副词"
+      ]
+    },
+    {
+      "id": "item-008",
+      "unitId": "u4",
+      "page": 43,
+      "term": "thanks to",
+      "phonetic": "/ˈθæŋks tuː/",
+      "syllables": "THANKS TO",
+      "pos": "prep.",
+      "meaning": "归功于；由于；因为",
+      "anchor": "相当于 because of，通常带有感激或正面积极的语气",
+      "example": "Thanks to the teacher's help, I solved the problem.",
+      "exampleCn": "多亏了老师的帮助，我解决了这个问题。",
+      "speechText": "thanks to, Thanks to the teacher's help.",
+      "tags": [
+        "核心短语",
+        "介词短语"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "title": "形容词/副词比较级与最高级变化规则",
+      "desc": "根据词尾特征选择正确的变形逻辑",
+      "controls": [
+        {
+          "key": "wordType",
+          "label": "词尾特征",
+          "options": [
+            "一般单音节词",
+            "以e结尾的词",
+            "辅音字母+y结尾",
+            "多音节词"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "wordType": "一般单音节词"
+          },
+          "formula": "原级 + er / est",
+          "explanation": "直接在词尾加 -er 构成的比较级，加 -est 构成的最高级。",
+          "example": "tall -> taller -> tallest",
+          "pitfall": "注意双写闭音节末尾辅音字母（如 big -> bigger -> biggest）"
+        },
+        {
+          "when": {
+            "wordType": "辅音字母+y结尾"
+          },
+          "formula": "改y为i + er / est",
+          "explanation": "以“辅音字母 + y”结尾的形容词或副词，变比较级和最高级时，先变y为i，再加 -er 或 -est。",
+          "example": "heavy -> heavier -> heaviest",
+          "pitfall": "元音字母+y结尾直接加er（如 gray -> grayer）"
+        },
+        {
+          "when": {
+            "wordType": "多音节词"
+          },
+          "formula": "more / most + 原级",
+          "explanation": "多音节词和部分双音节词，在其前面加 more 构成比较级，加 most 构成最高级。",
+          "example": "beautiful -> more beautiful -> most beautiful",
+          "pitfall": "切勿在多音节词词尾直接加 -er 或 -est"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-001",
+      "type": "choice",
+      "prompt": "The blue whale is known as ____ animal in the world.",
+      "options": [
+        "large",
+        "larger",
+        "largest",
+        "the largest"
+      ],
+      "answer": "the largest",
+      "hint": "最高级前面通常需要加定冠词 the，且范围限定在 in the world",
+      "explanation": "在比较三者及以上时使用最高级，且形容词最高级前必须加定冠词 the。",
+      "itemId": "item-005",
+      "speechText": "The blue whale is known as ____ animal in the world."
+    },
+    {
+      "id": "quiz-002",
+      "type": "choice",
+      "prompt": "— What do you think of the film?\n— In my ____, it is one of the most exciting movies this year.",
+      "options": [
+        "opinion",
+        "treasure",
+        "population",
+        "difference"
+      ],
+      "answer": "opinion",
+      "hint": "固定搭配 in my opinion 意为“依我来看”",
+      "explanation": "根据句意表达个人看法，应用 opinion（看法，意见）。",
+      "itemId": "item-004",
+      "speechText": "— What do you think of the film?\n— In my ____, it is one of the most exciting movies this year."
+    },
+    {
+      "id": "quiz-003",
+      "type": "choice",
+      "prompt": "Some bamboo can grow ____ one metre in one day. It's amazing!",
+      "options": [
+        "most",
+        "almost",
+        "nearly not",
+        "some"
+      ],
+      "answer": "almost",
+      "hint": "表示“差不多，几乎”，应用副词 almost",
+      "explanation": "almost 是副词，意为“差不多、几乎”，常用于修饰数量词或动词。",
+      "itemId": "item-007",
+      "speechText": "Some bamboo can grow ____ one metre in one day. It's amazing!"
+    },
+    {
+      "id": "quiz-004",
+      "type": "choice",
+      "prompt": "We should ____ our friendship and always help each other.",
+      "options": [
+        "borrow",
+        "compare",
+        "treasure",
+        "solve"
+      ],
+      "answer": "treasure",
+      "hint": "根据后文“珍惜友谊”选择动词",
+      "explanation": "treasure 作动词时意为“珍视、珍惜”，符合语境。",
+      "itemId": "item-002",
+      "speechText": "We should ____ our friendship and always help each other."
+    },
+    {
+      "id": "quiz-005",
+      "type": "dictation",
+      "prompt": "请听音拼写单词：最重的（heavy 的最高级）",
+      "speechText": "heaviest",
+      "answer": "heaviest",
+      "acceptableAnswers": [
+        "heaviest"
+      ],
+      "hint": "以y结尾变i加est",
+      "explanation": "heavy 的最高级形式为 heaviest，注意 y 变 i 的规则。",
+      "itemId": "item-005"
+    },
+    {
+      "id": "quiz-006",
+      "type": "dictation",
+      "prompt": "请听音拼写短语：多亏了；由于",
+      "speechText": "thanks to",
+      "answer": "thanks to",
+      "acceptableAnswers": [
+        "thanks to"
+      ],
+      "hint": "包含名词复数及介词，两个单词",
+      "explanation": "thanks to 是核心介词短语，意为“归功于、由于”。",
+      "itemId": "item-008"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-001",
+      "title": "核心词汇与中文释义精准配对",
+      "pairs": [
+        {
+          "left": "borrow",
+          "right": "借；借入"
+        },
+        {
+          "left": "treasure",
+          "right": "珍视；宝物"
+        },
+        {
+          "left": "compare",
+          "right": "比较；对比"
+        },
+        {
+          "left": "opinion",
+          "right": "看法；意见"
+        },
+        {
+          "left": "population",
+          "right": "人口"
+        }
+      ]
+    },
+    {
+      "id": "match-002",
+      "title": "形容词原级与最高级形态配对",
+      "pairs": [
+        {
+          "left": "heavy",
+          "right": "heaviest"
+        },
+        {
+          "left": "large",
+          "right": "largest"
+        },
+        {
+          "left": "fast",
+          "right": "fastest"
+        },
+        {
+          "left": "tall",
+          "right": "tallest"
+        }
+      ]
+    }
+  ]
+}

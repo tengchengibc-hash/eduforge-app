@@ -1,0 +1,414 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "courseId": "eng-g8-u2",
+    "title": "八年级英语上册 Unit 2 核心词汇与语法特训",
+    "subtitle": "聚焦居家家务短语、礼貌请求(can/could)与形容词副词比较级结构",
+    "subject": "english",
+    "stage": "初中",
+    "grade": "八年级上 · 英语",
+    "speechLang": "en-US",
+    "altSpeechLang": "en-GB",
+    "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P21-P38)",
+    "updatedAt": "2026-12-04T12:10:16"
+  },
+  "units": [
+    {
+      "id": "u2",
+      "name": "Unit 2 Home and Differences",
+      "pageRange": "P21-P38"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-001",
+      "unitId": "u2",
+      "page": 12,
+      "term": "pack up",
+      "phonetic": "/pæk ʌp/",
+      "syllables": "pack·up",
+      "pos": "v. phr.",
+      "meaning": "打包；收拾",
+      "anchor": "pack(打包) + up(向上/完全)，固定动副结构，代词放中间",
+      "example": "Could you please pack up your things first?",
+      "exampleCn": "你能先收拾一下你的东西吗？",
+      "speechText": "pack up. Could you please pack up your things first?",
+      "tags": [
+        "高频",
+        "核心短语"
+      ]
+    },
+    {
+      "id": "item-002",
+      "unitId": "u2",
+      "page": 12,
+      "term": "bathroom",
+      "phonetic": "/ˈbɑːθruːm/",
+      "syllables": "bath·room",
+      "pos": "n.",
+      "meaning": "浴室；洗手间",
+      "anchor": "bath(洗澡) + room(房间)，复合名词",
+      "example": "We need to clean the bathroom.",
+      "exampleCn": "我们需要打扫浴室。",
+      "speechText": "bathroom. We need to clean the bathroom.",
+      "tags": [
+        "高频",
+        "名词"
+      ]
+    },
+    {
+      "id": "item-003",
+      "unitId": "u2",
+      "page": 12,
+      "term": "sort",
+      "phonetic": "/sɔːt/",
+      "syllables": "sort",
+      "pos": "v. / n.",
+      "meaning": "把……分类；整理；种类",
+      "anchor": "sort things into boxes (把东西分类装进盒子)",
+      "example": "Sort things into boxes and write names on them.",
+      "exampleCn": "把东西分类装进箱子里并在上面写上名字。",
+      "speechText": "sort. Sort things into boxes and write names on them.",
+      "tags": [
+        "核心",
+        "动词"
+      ]
+    },
+    {
+      "id": "item-004",
+      "unitId": "u2",
+      "page": 12,
+      "term": "balcony",
+      "phonetic": "/ˈbælkəni/",
+      "syllables": "bal·co·ny",
+      "pos": "n.",
+      "meaning": "阳台",
+      "anchor": "多音节词，注意重音在第一音节",
+      "example": "We can grow flowers on the balcony.",
+      "exampleCn": "我们可以在阳台上种花。",
+      "speechText": "balcony. We can grow flowers on the balcony.",
+      "tags": [
+        "核心",
+        "名词"
+      ]
+    },
+    {
+      "id": "item-005",
+      "unitId": "u2",
+      "page": 12,
+      "term": "hang up",
+      "phonetic": "/hæŋ ʌp/",
+      "syllables": "hang·up",
+      "pos": "v. phr.",
+      "meaning": "挂起；挂断电话",
+      "anchor": "hang(悬挂)的过去式/过去分词为hung",
+      "example": "Can you help me hang up the photos?",
+      "exampleCn": "你能帮我把照片挂起来吗？",
+      "speechText": "hang up. Can you help me hang up the photos?",
+      "tags": [
+        "高频",
+        "短语"
+      ]
+    },
+    {
+      "id": "item-006",
+      "unitId": "u2",
+      "page": 12,
+      "term": "invite",
+      "phonetic": "/ɪnˈvaɪt/",
+      "syllables": "in·vite",
+      "pos": "v.",
+      "meaning": "邀请",
+      "anchor": "invite sb. to sp. (邀请某人去某地)",
+      "example": "Can I invite my friends to our new house?",
+      "exampleCn": "我可以邀请我的朋友去我们的新房子吗？",
+      "speechText": "invite. Can I invite my friends to our new house?",
+      "tags": [
+        "高频",
+        "动词"
+      ]
+    },
+    {
+      "id": "item-007",
+      "unitId": "u2",
+      "page": 13,
+      "term": "arrival",
+      "phonetic": "/əˈraɪvl/",
+      "syllables": "ar·riv·al",
+      "pos": "n.",
+      "meaning": "到达",
+      "anchor": "动词 arrive 加上后缀 -al 变成名词",
+      "example": "Your arrival brings joy to us.",
+      "exampleCn": "你们的到来给我们带来了欢乐。",
+      "speechText": "arrival. Your arrival brings joy to us.",
+      "tags": [
+        "核心",
+        "名词"
+      ]
+    },
+    {
+      "id": "item-008",
+      "unitId": "u2",
+      "page": 31,
+      "term": "outgoing",
+      "phonetic": "/ˈaʊtɡəʊɪŋ/",
+      "syllables": "out·go·ing",
+      "pos": "adj.",
+      "meaning": "外向的；爱交际的",
+      "anchor": "out(向外) + going(走的)，性格外向即乐于走向外界",
+      "example": "My best friend, Yuan Lei, is outgoing.",
+      "exampleCn": "我最好的朋友元磊很外向。",
+      "speechText": "outgoing. My best friend, Yuan Lei, is outgoing.",
+      "tags": [
+        "高频",
+        "形容词"
+      ]
+    },
+    {
+      "id": "item-009",
+      "unitId": "u2",
+      "page": 31,
+      "term": "shy",
+      "phonetic": "/ʃaɪ/",
+      "syllables": "shy",
+      "pos": "adj.",
+      "meaning": "害羞的；腼腆的",
+      "anchor": "反义词为 outgoing",
+      "example": "I am kind of shy, but my friend is outgoing.",
+      "exampleCn": "我有点害羞，但我朋友很外向。",
+      "speechText": "shy. I am kind of shy, but my friend is outgoing.",
+      "tags": [
+        "核心",
+        "形容词"
+      ]
+    },
+    {
+      "id": "item-010",
+      "unitId": "u2",
+      "page": 34,
+      "term": "comparative",
+      "phonetic": "/kəmˈpærətɪv/",
+      "syllables": "com·par·a·tive",
+      "pos": "n. / adj.",
+      "meaning": "比较级",
+      "anchor": "表示两者进行比较，形容词/副词规则变化加 -er 或不规则变化",
+      "example": "Emma is taller than Ella, but her hair is shorter than Ella's.",
+      "exampleCn": "埃玛比埃拉更高，但她的头发比埃拉的短。",
+      "speechText": "comparative. Emma is taller than Ella, but her hair is shorter than Ella's.",
+      "tags": [
+        "语法",
+        "核心"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "title": "礼貌请求与许可 (Polite Requests & Permission)",
+      "desc": "掌握情态动词 can 与 could 在提请求和寻求许可时的用法区别",
+      "controls": [
+        {
+          "key": "funcType",
+          "label": "功能意图",
+          "options": [
+            "提出请求(Requests)",
+            "征求许可(Permission)"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "funcType": "提出请求(Requests)"
+          },
+          "formula": "Could/Can you please + 动词原形...?",
+          "explanation": "用于请求对方做某事，could 比 can 更委婉、更有礼貌。",
+          "example": "Could you please sweep the floor?",
+          "pitfall": "容易错用 could I 来请求对方做事（请求对方用 you，请求自己允许用 I）。"
+        },
+        {
+          "when": {
+            "funcType": "征求许可(Permission)"
+          },
+          "formula": "Could/Can I + 动词原形...?",
+          "explanation": "用于向对方征求自己做某事的许可。",
+          "example": "Can I stay out until eleven?",
+          "pitfall": "回答征求许可时，否定答语常用 'No, you can't' 或 'Sorry, but you have to...'。"
+        }
+      ]
+    },
+    {
+      "id": "lab-002",
+      "title": "形容词/副词比较级逻辑门 (Comparatives)",
+      "desc": "掌握基础比较级构成及同级比较结构",
+      "controls": [
+        {
+          "key": "compPattern",
+          "label": "比较句型",
+          "options": [
+            "A ... than B",
+            "as ... as ..."
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "compPattern": "A ... than B"
+          },
+          "formula": "主语 + 谓语 + 形容词/副词比较级 + than + 对比对象",
+          "explanation": "表示两者相比，一方超过另一方。多音节词前加 more。",
+          "example": "Emma is taller than Ella.",
+          "pitfall": "切记比较级后面必须带 than，且两端对比对象需一致。"
+        },
+        {
+          "when": {
+            "compPattern": "as ... as ..."
+          },
+          "formula": "主语 + 谓语 + as + 形容词/副词原级 + as + 对比对象",
+          "explanation": "表示两者程度相同（同级比较）。",
+          "example": "I work as hard as her!",
+          "pitfall": "as 与 as 之间必须使用形容词或副词的【原级】。"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-001",
+      "type": "choice",
+      "prompt": "— Could you please ____ the rubbish, Jack?\n— No problem. I'll do it right away.",
+      "options": [
+        "take out",
+        "pack up",
+        "hang up",
+        "clean up"
+      ],
+      "answer": "take out",
+      "hint": "根据生活常识，倒垃圾用动词短语 take out",
+      "explanation": "take out therubbish意为“倒垃圾”，是常见家务短语。",
+      "itemId": "item-001",
+      "speechText": "— Could you please ____ the rubbish, Jack?\n— No problem. I'll do it right away."
+    },
+    {
+      "id": "quiz-002",
+      "type": "choice",
+      "prompt": "My best friend Yuan Lei is very ____. She loves meeting new people and has a great sense of humour.",
+      "options": [
+        "shy",
+        "outgoing",
+        "lazy",
+        "quiet"
+      ],
+      "answer": "outgoing",
+      "hint": "由“喜欢结识新朋友”可知她很外向",
+      "explanation": "outgoing意为“外向的，爱交际的”，符合语境。",
+      "itemId": "item-008",
+      "speechText": "My best friend Yuan Lei is very ____. She loves meeting new people and has a great sense of humour."
+    },
+    {
+      "id": "quiz-003",
+      "type": "choice",
+      "prompt": "Emma dances ____ than Ella, but Emma sings louder than her.",
+      "options": [
+        "well",
+        "better",
+        "best",
+        "good"
+      ],
+      "answer": "better",
+      "hint": "句中有 than，且修饰动词 dance 需要用副词比较级",
+      "explanation": "well的比较级是better，在此处作副词修饰dances。",
+      "itemId": "item-010",
+      "speechText": "Emma dances ____ than Ella, but Emma sings louder than her."
+    },
+    {
+      "id": "quiz-004",
+      "type": "choice",
+      "prompt": "— Can I stay out until eleven, Dad?\n— Sorry, Jim, but you ____ pack up your things first.",
+      "options": [
+        "can",
+        "have to",
+        "may",
+        "could"
+      ],
+      "answer": "have to",
+      "hint": "表示客观需要或不得不做某事用 have to",
+      "explanation": "you have to pack up your things first意为“你必须先收拾你的东西”。",
+      "itemId": "item-001",
+      "speechText": "— Can I stay out until eleven, Dad?\n— Sorry, Jim, but you ____ pack up your things first."
+    },
+    {
+      "id": "quiz-005",
+      "type": "dictation",
+      "prompt": "请听音或根据提示写出单词：把……分类；整理",
+      "speechText": "sort",
+      "answer": "sort",
+      "acceptableAnswers": [
+        "sort"
+      ],
+      "hint": "4个字母的动词",
+      "explanation": "sort意为“分类；整理”。",
+      "itemId": "item-003"
+    },
+    {
+      "id": "quiz-006",
+      "type": "dictation",
+      "prompt": "请听音或根据提示写出短语：收拾；打包",
+      "speechText": "pack up",
+      "answer": "pack up",
+      "acceptableAnswers": [
+        "pack up"
+      ],
+      "hint": "由 pack 和副词组成",
+      "explanation": "pack up 意为“打包、收拾”。",
+      "itemId": "item-001"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-001",
+      "title": "家务短语与动作连线",
+      "pairs": [
+        {
+          "left": "pack up",
+          "right": "打包；收拾"
+        },
+        {
+          "left": "sweep the floor",
+          "right": "扫地"
+        },
+        {
+          "left": "hang up",
+          "right": "挂起；挂断电话"
+        },
+        {
+          "left": "clean the bathroom",
+          "right": "打扫浴室"
+        }
+      ]
+    },
+    {
+      "id": "match-002",
+      "title": "形容词与反义词配对",
+      "pairs": [
+        {
+          "left": "outgoing",
+          "right": "shy"
+        },
+        {
+          "left": "tall",
+          "right": "short"
+        },
+        {
+          "left": "loud",
+          "right": "quiet"
+        },
+        {
+          "left": "hard-working",
+          "right": "lazy"
+        }
+      ]
+    }
+  ]
+}

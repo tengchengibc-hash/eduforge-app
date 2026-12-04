@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "courseId": "eng-g8-u5",
+    "title": "八年级英语上册 Unit 5 核心词汇与语法特训",
+    "subtitle": "聚焦食物与烹饪、未来计划与感叹句、一般将来时态的重难点攻克",
+    "subject": "english",
+    "stage": "初中",
+    "grade": "八年级上 · 英语",
+    "speechLang": "en-US",
+    "altSpeechLang": "en-GB",
+    "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P54-P64)",
+    "updatedAt": "2026-12-04T12:13:34"
+  },
+  "units": [
+    {
+      "id": "u5",
+      "name": "Unit 5 Food and Cooking",
+      "pageRange": "P54-P59"
+    },
+    {
+      "id": "u6",
+      "name": "Unit 6 Plan for Yourself",
+      "pageRange": "P60-P64"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-001",
+      "unitId": "u5",
+      "page": 54,
+      "term": "exclamatory sentence",
+      "phonetic": "/ɪkˈsklæmətəri/",
+      "syllables": "ex·clam·a·to·ry",
+      "pos": "n.",
+      "meaning": "感叹句（通常由 what 或 how 引导）",
+      "anchor": "What + (a/an) + 形容词 + 可数名词单数/不可数名词/复数名词 (+ 主谓)!；How + 形容词/副词 + 主谓!",
+      "example": "What an amazing smell it is!",
+      "exampleCn": "这是多么令人惊叹的气味啊！",
+      "speechText": "What an amazing smell it is! How delicious the dish looks!",
+      "tags": [
+        "高频",
+        "语法"
+      ]
+    },
+    {
+      "id": "item-002",
+      "unitId": "u5",
+      "page": 44,
+      "term": "ingredient",
+      "phonetic": "/ɪnˈɡriːdiənt/",
+      "syllables": "in·gre·di·ent",
+      "pos": "n.",
+      "meaning": "食材；成分",
+      "anchor": "烹饪高频词，指做菜、做饭所需要的各种原料。",
+      "example": "My favourite dish: Guoqiao Rice Noodles. Ingredients: vegetables, chicken, pork.",
+      "exampleCn": "我最喜欢的菜：过桥米线。食材：蔬菜、鸡肉、猪肉。",
+      "speechText": "ingredient means food components used in cooking.",
+      "tags": [
+        "高频",
+        "核心词汇"
+      ]
+    },
+    {
+      "id": "item-003",
+      "unitId": "u5",
+      "page": 42,
+      "term": "cut up",
+      "phonetic": "/kʌt ʌp/",
+      "syllables": "cut up",
+      "pos": "v. phr.",
+      "meaning": "切碎；剁碎",
+      "anchor": "动副结构短语，代词作宾语时必须放在中间（cut it up）。",
+      "example": "First, cut up the onion and garlic.",
+      "exampleCn": "首先，把洋葱和大蒜切碎。",
+      "speechText": "First, cut up the onion and garlic.",
+      "tags": [
+        "高频",
+        "短语"
+      ]
+    },
+    {
+      "id": "item-004",
+      "unitId": "u5",
+      "page": 42,
+      "term": "pour ... into ...",
+      "phonetic": "/pɔːr ˈɪntuː/",
+      "syllables": "pour in·to",
+      "pos": "v. phr.",
+      "meaning": "将……倒人……",
+      "anchor": "介词 into 表示方向，常用于食谱的操作说明中。",
+      "example": "Then, boil the chicken soup and pour it into a large bowl.",
+      "exampleCn": "然后，煮鸡汤并把它倒进大碗里。",
+      "speechText": "Then, boil the chicken soup and pour it into a large bowl.",
+      "tags": [
+        "高频",
+        "短语"
+      ]
+    },
+    {
+      "id": "item-005",
+      "unitId": "u5",
+      "page": 46,
+      "term": "recipe",
+      "phonetic": "/ˈresəpi/",
+      "syllables": "rec·i·pe",
+      "pos": "n.",
+      "meaning": "食谱；烹饪法",
+      "anchor": "音节重读在第一个音节 rec，注意与 receipt（收据）的拼写区别。",
+      "example": "Create a recipe for a tasty dish.",
+      "exampleCn": "为一道美味的菜肴编写一份食谱。",
+      "speechText": "Create a recipe for a tasty dish.",
+      "tags": [
+        "核心词汇"
+      ]
+    },
+    {
+      "id": "item-006",
+      "unitId": "u6",
+      "page": 64,
+      "term": "be going to",
+      "phonetic": "/biː ˈɡoʊɪŋ tuː/",
+      "syllables": "be go·ing to",
+      "pos": "v. phr.",
+      "meaning": "打算；将要（表未来计划或预测）",
+      "anchor": "结构：be(am/is/are) going to + 动词原形。常用于询问和表达未来打算。",
+      "example": "What are you going to do this weekend? I'm going to work hard at maths.",
+      "exampleCn": "你这个周末打算做什么？我打算努力学数学。",
+      "speechText": "What are you going to do this weekend? I am going to work hard at maths.",
+      "tags": [
+        "高频",
+        "语法"
+      ]
+    },
+    {
+      "id": "item-007",
+      "unitId": "u6",
+      "page": 61,
+      "term": "engineer",
+      "phonetic": "/ˌendʒɪˈnɪər/",
+      "syllables": "en·gi·neer",
+      "pos": "n.",
+      "meaning": "工程师",
+      "anchor": "常见职业名词，如 IT engineer（IT工程师）。",
+      "example": "I want to be an IT engineer.",
+      "exampleCn": "我想成为一名IT工程师。",
+      "speechText": "I want to be an IT engineer.",
+      "tags": [
+        "高频",
+        "职业词汇"
+      ]
+    },
+    {
+      "id": "item-008",
+      "unitId": "u6",
+      "page": 62,
+      "term": "grow up",
+      "phonetic": "/ɡroʊ ʌp/",
+      "syllables": "grow up",
+      "pos": "v. phr.",
+      "meaning": "长大；成熟",
+      "anchor": "常用于谈论理想时引导时间状语从句（When I grow up...）。",
+      "example": "What do you want to be when you grow up?",
+      "exampleCn": "你长大后想做什么？",
+      "speechText": "What do you want to be when you grow up?",
+      "tags": [
+        "高频",
+        "短语"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "title": "感叹句结构逻辑门 (What vs How)",
+      "desc": "根据被修饰的中心词词性，精准选择引导词 what 或 how。",
+      "controls": [
+        {
+          "key": "targetWord",
+          "label": "中心词词性",
+          "options": [
+            "名词短语 (Noun Phrase)",
+            "形容词或副词 (Adj/Adv)"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "targetWord": "名词短语 (Noun Phrase)"
+          },
+          "formula": "What + (a/an) + adj. + n. (+ 主谓)!",
+          "explanation": "当中心词是名词（如 smell, mess, luck）时，必须用 what 引导。",
+          "example": "What an amazing smell it is!",
+          "pitfall": "误用 how 来修饰带名词的短语。"
+        },
+        {
+          "when": {
+            "targetWord": "形容词或副词 (Adj/Adv)"
+          },
+          "formula": "How + adj./adv. + 主谓!",
+          "explanation": "当中心词是纯形容词或副词（如 delicious, clever）时，必须用 how 引导。",
+          "example": "How delicious the dish looks!",
+          "pitfall": "误用 what 引导没有名词的纯形容词结构。"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-001",
+      "type": "choice",
+      "prompt": "____ delicious the dish looks!",
+      "options": [
+        "What",
+        "How",
+        "What a",
+        "How a"
+      ],
+      "answer": "How",
+      "hint": "中心词 delicious 是形容词，后面跟了主谓结构。",
+      "explanation": "感叹句中，若中心词是形容词（delicious），应用 How 引导。结构为：How + adj. + 主谓！",
+      "itemId": "item-001",
+      "speechText": "____ delicious the dish looks!"
+    },
+    {
+      "id": "quiz-002",
+      "type": "choice",
+      "prompt": "What ____ amazing smell it is!",
+      "options": [
+        "a",
+        "an",
+        "/",
+        "the"
+      ],
+      "answer": "an",
+      "hint": "smell 是可数名词单数，amazing 以元音音素开头。",
+      "explanation": "What 引导的可数名词单数感叹句结构为：What + a/an + adj. + n. (it is)! amazing 发音以元音开头，故用 an。",
+      "itemId": "item-001",
+      "speechText": "What ____ amazing smell it is!"
+    },
+    {
+      "id": "quiz-003",
+      "type": "choice",
+      "prompt": "What do you want to be when you ____ up?",
+      "options": [
+        "grow",
+        "make",
+        "take",
+        "turn"
+      ],
+      "answer": "grow",
+      "hint": "固定短语“长大”的英文表达。",
+      "explanation": "grow up 意为“长大”，是谈论理想时的固定短语。",
+      "itemId": "item-008",
+      "speechText": "What do you want to be when you ____ up?"
+    },
+    {
+      "id": "quiz-004",
+      "type": "choice",
+      "prompt": "I'm going to ____ hard at maths to realize my dream.",
+      "options": [
+        "working",
+        "work",
+        "works",
+        "worked"
+      ],
+      "answer": "work",
+      "hint": "be going to 后面接动词原形。",
+      "explanation": "be going to 结构中 to 为不定式符号，后面必须接动词原形 work。",
+      "itemId": "item-006",
+      "speechText": "I'm going to ____ hard at maths to realize my dream."
+    },
+    {
+      "id": "quiz-005",
+      "type": "dictation",
+      "prompt": "听写或拼写“食材；成分”这一核心词汇：",
+      "speechText": "ingredient",
+      "answer": "ingredient",
+      "acceptableAnswers": [
+        "ingredients",
+        "ingredient"
+      ],
+      "hint": "以 in 开头的 10 个字母的名词",
+      "explanation": "注意拼写：i-n-g-r-e-d-i-e-n-t，常用于描述菜谱中的配料。",
+      "itemId": "item-002"
+    },
+    {
+      "id": "quiz-006",
+      "type": "dictation",
+      "prompt": "听写或拼写“食谱；烹饪法”这一核心词汇：",
+      "speechText": "recipe",
+      "answer": "recipe",
+      "acceptableAnswers": [
+        "recipe",
+        "recipes"
+      ],
+      "hint": "6个字母，以r开头，e结尾",
+      "explanation": "注意拼写：r-e-c-i-p-e。",
+      "itemId": "item-005"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-001",
+      "title": "Unit 5 烹饪动词短语与功能搭配",
+      "pairs": [
+        {
+          "left": "cut up",
+          "right": "切碎；剁碎"
+        },
+        {
+          "left": "pour ... into ...",
+          "right": "将……倒人……"
+        },
+        {
+          "left": "mix ... with ...",
+          "right": "将……与……混合"
+        },
+        {
+          "left": "bake",
+          "right": "烘焙；烘烤"
+        }
+      ]
+    },
+    {
+      "id": "match-002",
+      "title": "Unit 6 职业与未来计划表达",
+      "pairs": [
+        {
+          "left": "IT engineer",
+          "right": "IT工程师"
+        },
+        {
+          "left": "grow up",
+          "right": "长大；成熟"
+        },
+        {
+          "left": "be going to",
+          "right": "打算；将要"
+        },
+        {
+          "left": "fireman",
+          "right": "消防员"
+        }
+      ]
+    }
+  ]
+}

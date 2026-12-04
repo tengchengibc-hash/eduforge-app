@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduForge · 带私有教材记忆的零代码教育软件工厂</title>
+  <style>
+    :root {
+      --bg: #f6f3eb;
+      --surface: #ffffff;
+      --surface-warm: #efe9da;
+      --yellow: #ffe800;
+      --ink: #1e1e24;
+      --muted: #4b5563;
+      --blue: #1d4ed8;
+      --pink: #e11d48;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --pink-soft: #ffe4e6;
+      --border: 2px solid var(--ink);
+      --border-thin: 1px solid #cbd5e1;
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-sm: 2px 2px 0 var(--ink);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(30,30,36,0.07) 1px, transparent 1.2px);
+      background-size: 8px 8px;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px 60px; display: grid; gap: 20px; }
+
+    .header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .header h1 {
+      margin: 6px 0 4px;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+      font-weight: 900;
+      color: var(--blue);
+      text-shadow: 3px 2px 0 rgba(225,29,72,0.75);
+    }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--yellow);
+    }
+    .stamp-green { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+    .stamp-pink { background: var(--pink-soft); color: var(--pink); border-color: var(--pink); }
+
+    .panel {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-right: 8px;
+    }
+    .panel-title { margin: 0; font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    .input, .select, .textarea {
+      padding: 8px 10px;
+      border: var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      font-size: 14px;
+      width: 100%;
+    }
+    .input, .select { min-height: 42px; }
+    .textarea { min-height: 140px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border: var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { transform: translate(1px, 1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-yellow { background: var(--yellow); color: var(--ink); box-shadow: var(--shadow-sm); }
+    .btn-pink { background: var(--pink); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-green { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+
+    .dropzone {
+      border: 2px dashed var(--blue);
+      background: var(--surface-warm);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+    .dropzone.dragover { background: var(--yellow); }
+
+    .list-box {
+      border: var(--border-thin);
+      border-radius: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+      display: grid;
+      gap: 6px;
+      padding: 8px;
+      background: #fafafa;
+    }
+    .doc-item {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .doc-item.active { border-color: var(--blue); background: #eff6ff; box-shadow: var(--shadow-sm); }
+    .chunk-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border: var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--yellow); box-shadow: var(--shadow-sm); }
+
+    .hidden { display: none !important; }
+    .status-bar {
+      padding: 10px 14px;
+      border: var(--border);
+      border-radius: 6px;
+      background: var(--surface-warm);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .status-bar.ok { background: var(--green-soft); border-color: var(--green); color: #065f46; }
+    .status-bar.err { background: var(--pink-soft); border-color: var(--pink); color: #9f1239; }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: 14px;
+    }
+    .course-card {
+      border: var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--blue);
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="stamp">EduForge v1.0 · 本地零代码软件工厂</span>
+        <h1>带私有教材记忆的零代码教育软件工厂</h1>
+        <p style="margin:0;color:var(--muted);font-size:14px;">上传私有教材切片 → 双通道零代码生成交互复习软件 → 导出离线单文件 HTML / 一键打包 GitHub Pages 门户</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="stamp" id="health-badge">检测后端状态…</span>
+        <button type="button" class="btn btn-yellow" id="btn-init-samples">载入英语/语文示范课</button>
+        <a class="btn btn-blue" href="/dist/index.html" target="_blank" id="header-portal-link">打开学习门户</a>
+      </div>
+    </header>
+
+    <div class="status-bar" id="global-status">就绪：可上传 PDF / DOCX / MD / TXT 教材切片，或先点击右上角“载入英语/语文示范课”体验效果。</div>
+
+    <!-- STEP 1: 私有教材记忆库与课程设定 -->
+    <section class="panel">
+      <h2 class="panel-title"><span class="step-badge">STEP 1</span> 私有教材记忆库与切片选择</h2>
+
+      <div class="grid-2">
+        <div style="display:grid;gap:10px;align-content:start;">
+          <label class="dropzone" id="upload-dropzone" for="file-input">
+            <strong>点击或拖拽教材文件到此处上传</strong>
+            <span style="font-size:13px;color:var(--muted);">支持 .pdf / .docx / .md / .txt（上限 300MB · 仅本地留存切片）</span>
+            <input type="file" id="file-input" accept=".pdf,.docx,.md,.txt" style="display:none;">
+          </label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="local-file-path" class="input" placeholder="或直接粘贴本机教材完整路径导入（适合超大 PDF）">
+            <button type="button" class="btn btn-yellow" style="white-space:nowrap;" id="btn-ingest-local">路径导入</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="field-label">已入库私有教材（点击切换）</span>
+            <button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12px;" id="btn-refresh-lib">刷新列表</button>
+          </div>
+          <div class="list-box" id="library-list"></div>
+        </div>
+
+        <div style="display:grid;gap:10px;align-content:start;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="field-label" id="active-doc-label">请先在左侧选择一份教材查看切片</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn" style="min-height:32px;padding:4px 8px;font-size:12px;" id="btn-chunks-all">全选切片</button>
+              <button type="button" class="btn" style="min-height:32px;padding:4px 8px;font-size:12px;" id="btn-chunks-none">清空勾选</button>
+            </div>
+          </div>
+          <div class="list-box" id="chunk-list"></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label class="field-label" for="page-start">或者指定起始页码（优先于切片）</label>
+              <input type="number" min="1" id="page-start" class="input" placeholder="如 66">
+            </div>
+            <div class="field">
+              <label class="field-label" for="page-end">结束页码</label>
+              <input type="number" min="1" id="page-end" class="input" placeholder="如 68">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:var(--border-thin);padding-top:12px;display:grid;gap:10px;">
+        <div class="grid-4">
+          <div class="field">
+            <label class="field-label" for="cfg-stage">适用学段</label>
+            <select id="cfg-stage" class="select">
+              <option value="小学">小学</option>
+              <option value="初中" selected>初中</option>
+              <option value="高中">高中</option>
+              <option value="大学考证">大学考证</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="cfg-subject">学科听读引擎</label>
+            <select id="cfg-subject" class="select">
+              <option value="english" selected>英语（美/英音听读+词根+完形默写）</option>
+              <option value="chinese">语文（普通话朗读+断句+古诗默写）</option>
+              <option value="stem">数理化（公式规律实验室+变式推理）</option>
+              <option value="humanities">政史地（史实因果+速记问答）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="cfg-grade">具体年级/科目</label>
+            <input type="text" id="cfg-grade" class="input" value="八年级上">
+          </div>
+          <div class="field">
+            <label class="field-label" for="cfg-title">生成课程标题</label>
+            <input type="text" id="cfg-title" class="input" placeholder="例如：Unit 7 Section B 复习特训">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfg-extra">附加制课偏好（可选：写给 AI 的教学方法论要求）</label>
+          <input type="text" id="cfg-extra" class="input" placeholder="例如：采用理科思维记忆锚点，重点考查易错词形转换与听写拼写">
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: 双通道零代码造课 -->
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2 class="panel-title"><span class="step-badge">STEP 2</span> 双通道零代码造课中心</h2>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tab-btn-a">通道 A：直连 Gemini 全自动生成</button>
+          <button type="button" class="tab-btn" id="tab-btn-b">通道 B：免 Key / NotebookLM 协同导入</button>
+        </div>
+      </div>
+
+      <!-- 通道 A -->
+      <div id="channel-a-box" style="display:grid;gap:12px;">
+        <div class="field">
+          <label class="field-label" for="gemini-api-key">临时 Gemini API Key（可选，留空自动调用本机已配置的 .env 密钥；绝不写入磁盘）</label>
+          <input type="password" id="gemini-api-key" class="input" placeholder="留空表示使用本机默认配置；如尚未配置可在此临时粘贴 Key">
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-blue" id="btn-forge-auto">一键读取教材切片并生成互动课程</button>
+          <span style="font-size:13px;color:var(--muted);">内置 4 模型自动降级链；如遇 API 限流可无缝切到通道 B 免费生成。</span>
+        </div>
+      </div>
+
+      <!-- 通道 B -->
+      <div id="channel-b-box" class="hidden" style="display:grid;gap:12px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-yellow" id="btn-gen-prompt">1. 生成【标准提示词 + 教材原文切片】</button>
+          <button type="button" class="btn" id="btn-copy-prompt">2. 复制提示词去 NotebookLM / 豆包</button>
+        </div>
+        <textarea id="prompt-output" class="textarea" readonly placeholder="点击上方“生成【标准提示词 + 教材原文切片】”后，将在此拼装好给 NotebookLM / ChatGPT 的完整指令…"></textarea>
+        <div class="field">
+          <label class="field-label" for="json-import-input">3. 将 NotebookLM 或网页 AI 生成的课程 JSON 粘贴到下方（支持带 ```json 代码块）</label>
+          <textarea id="json-import-input" class="textarea" placeholder='在此粘贴大模型返回的课程 JSON 数据，例如：{ "meta": { "title": "..." }, "items": [...] }'></textarea>
+        </div>
+        <div>
+          <button type="button" class="btn btn-pink" id="btn-import-json">4. 校验 JSON 并秒级编译入库</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: 课程资产管理 -->
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2 class="panel-title"><span class="step-badge">STEP 3</span> 已生成复习软件资产库</h2>
+        <button type="button" class="btn" id="btn-refresh-courses">刷新课程列表</button>
+      </div>
+      <div class="course-grid" id="course-list"></div>
+    </section>
+
+    <!-- STEP 4: 一键打包 GitHub Pages 门户 -->
+    <section class="panel" style="background:var(--surface-warm);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 class="panel-title"><span class="step-badge">STEP 4</span> 一键打包门户与 GitHub Pages 发布</h2>
+          <p style="margin:6px 0 0;font-size:14px;color:var(--muted);">将全部课程编译为 100% 离线可用的独立网页与多学段导航首页（写入 <code>dist/</code>），推至 GitHub Pages 即可让手机、平板扫码直接刷题。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-pink" id="btn-build-portal">一键打包学习门户 (Build Site)</button>
+          <a class="btn btn-green hidden" id="btn-open-dist" href="/dist/index.html" target="_blank">立即打开门户预览 →</a>
+        </div>
+      </div>
+      <div id="build-result-box" class="hidden" style="font-size:13.5px;background:#fff;border:var(--border-thin);border-radius:6px;padding:10px 12px;"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var SUBJECT_NAMES = { english: "英语", chinese: "语文", stem: "数理化", humanities: "政史地" };
+      var state = { docs: [], activeDocId: null, courses: [] };
+
+      function el(tag, cls, txt) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (txt !== undefined && txt !== null) n.textContent = String(txt);
+        return n;
+      }
+
+      function clearNode(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
+
+      function setStatus(msg, type) {
+        var bar = document.getElementById("global-status");
+        bar.textContent = msg;
+        bar.className = "status-bar" + (type === "ok" ? " ok" : type === "err" ? " err" : "");
+      }
+
+      async function apiJson(url, options) {
+        var res = await fetch(url, options);
+        var data = await res.json();
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || ("HTTP " + res.status));
+        }
+        return data;
+      }
+
+      async function refreshHealth() {
+        try {
+          var h = await apiJson("/api/health");
+          var badge = document.getElementById("health-badge");
+          badge.textContent = (h.hasEnvKey ? "密钥已就绪" : "免Key模式") + " · 教材 " + h.libraryCount + " · 课程 " + h.courseCount;
+          badge.className = "stamp " + (h.hasEnvKey ? "stamp-green" : "");
+          if (h.distReady) document.getElementById("btn-open-dist").classList.remove("hidden");
+        } catch (err) {
+          setStatus("无法连接工厂服务：" + err.message, "err");
+        }
+      }
+
+      function renderDocuments() {
+        var box = document.getElementById("library-list");
+        clearNode(box);
+        if (!state.docs.length) {
+          box.appendChild(el("div", "", "私有教材库为空，请先上传 PDF / DOCX / MD / TXT 文件。"));
+          renderChunks();
+          return;
+        }
+        if (!state.activeDocId || !state.docs.some(function (d) { return d.docId === state.activeDocId; })) {
+          state.activeDocId = state.docs[0].docId;
+        }
+        state.docs.forEach(function (doc) {
+          var item = el("div", "doc-item" + (doc.docId === state.activeDocId ? " active" : ""));
+          var info = el("div", "");
+          info.appendChild(el("strong", "", doc.filename));
+          var meta = el("div", "");
+          meta.style.fontSize = "12px";
+          meta.style.color = "var(--muted)";
+          meta.textContent = doc.pageCount + " 页 · " + doc.chunkCount + " 切片 · " + doc.totalChars + " 字";
+          info.appendChild(meta);
+          item.appendChild(info);
+
+          var delBtn = el("button", "btn", "删");
+          delBtn.type = "button";
+          delBtn.style.minHeight = "32px";
+          delBtn.style.padding = "4px 8px";
+          delBtn.style.fontSize = "12px";
+          delBtn.addEventListener("click", async function (ev) {
+            ev.stopPropagation();
+            try {
+              await apiJson("/api/library?id=" + encodeURIComponent(doc.docId), { method: "DELETE" });
+              setStatus("已删除私有教材：" + doc.filename, "ok");
+              await loadLibrary();
+              await refreshHealth();
+            } catch (err) {
+              setStatus("删除失败：" + err.message, "err");
+            }
+          });
+          item.appendChild(delBtn);
+
+          item.addEventListener("click", function () {
+            state.activeDocId = doc.docId;
+            renderDocuments();
+            renderChunks();
+          });
+          box.appendChild(item);
+        });
+        renderChunks();
+      }
+
+      function renderChunks() {
+        var box = document.getElementById("chunk-list");
+        var lbl = document.getElementById("active-doc-label");
+        clearNode(box);
+        var doc = state.docs.find(function (d) { return d.docId === state.activeDocId; });
+        if (!doc) {
+          lbl.textContent = "请先在左侧选择或上传教材";
+          return;
+        }
+        lbl.textContent = "当前教材：" + doc.filename + "（勾选目标章节切片）";
+        (doc.chunks || []).forEach(function (ch, idx) {
+          var row = el("label", "chunk-item");
+          var top = el("div", "");
+          top.style.display = "flex";
+          top.style.alignItems = "center";
+          top.style.gap = "8px";
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "chunk-cb";
+          cb.value = ch.chunkId;
+          cb.checked = idx === 0;
+          top.appendChild(cb);
+          top.appendChild(el("strong", "", ch.label + " (" + ch.charCount + " 字)"));
+          row.appendChild(top);
+          var prev = el("div", "", ch.preview);
+          prev.style.color = "var(--muted)";
+          prev.style.fontSize = "12px";
+          row.appendChild(prev);
+          box.appendChild(row);
+        });
+      }
+
+      async function loadLibrary() {
+        try {
+          var res = await apiJson("/api/library");
+          state.docs = res.documents || [];
+          renderDocuments();
+        } catch (err) {
+          setStatus("加载教材库失败：" + err.message, "err");
+        }
+      }
+
+      async function uploadFile(file) {
+        if (!file) return;
+        var maxBytes = 300 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          setStatus("文件超过 300MB（当前 " + Math.round(file.size / 1048576) + " MB），请直接粘贴文件完整路径使用【路径导入】！", "err");
+          return;
+        }
+        setStatus("正在读取并切片教材《" + file.name + "》(" + Math.max(1, Math.round(file.size / 1048576)) + " MB)…", "");
+        try {
+          var res = await apiJson("/api/library/upload", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/octet-stream",
+              "X-Filename": encodeURIComponent(file.name)
+            },
+            body: file
+          });
+          state.activeDocId = res.document.docId;
+          setStatus("教材《" + res.document.filename + "》入库成功：共提取 " + res.document.pageCount + " 页，切分为 " + res.document.chunkCount + " 个学习片。", "ok");
+          await loadLibrary();
+          await refreshHealth();
+        } catch (err) {
+          var msg = err.message || "";
+          if (msg.indexOf("Failed to fetch") !== -1) {
+            msg = "网络请求中断（Failed to fetch）：请检查黑色命令行服务窗口是否仍保持打开，或直接把教材路径粘贴到下方【路径导入】框！";
+          }
+          setStatus("教材解析失败：" + msg, "err");
+        }
+      }
+
+      async function ingestLocalPath() {
+        var inp = document.getElementById("local-file-path");
+        var p = inp.value.trim();
+        if (!p) {
+          setStatus("请先粘贴本机教材文件的完整路径（例如 E:\\资料\\八上英语.pdf）。", "err");
+          return;
+        }
+        setStatus("正在从本机磁盘直接读取并切片教材…", "");
+        try {
+          var res = await apiJson("/api/library/ingest-local", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ localPath: p })
+          });
+          state.activeDocId = res.document.docId;
+          inp.value = "";
+          setStatus("本机教材《" + res.document.filename + "》极速导入成功：共 " + res.document.pageCount + " 页，" + res.document.chunkCount + " 个学习片。", "ok");
+          await loadLibrary();
+          await refreshHealth();
+        } catch (err) {
+          setStatus("本机路径导入失败：" + err.message, "err");
+        }
+      }
+
+      function gatherForgeParams() {
+        var chunkIds = [];
+        document.querySelectorAll(".chunk-cb:checked").forEach(function (cb) { chunkIds.push(cb.value); });
+        return {
+          docId: state.activeDocId || "",
+          chunkIds: chunkIds,
+          pageStart: document.getElementById("page-start").value.trim(),
+          pageEnd: document.getElementById("page-end").value.trim(),
+          stage: document.getElementById("cfg-stage").value,
+          subject: document.getElementById("cfg-subject").value,
+          grade: document.getElementById("cfg-grade").value.trim(),
+          title: document.getElementById("cfg-title").value.trim(),
+          extra: document.getElementById("cfg-extra").value.trim(),
+          apiKey: document.getElementById("gemini-api-key").value.trim()
+        };
+      }
+
+      function renderCourses() {
+        var grid = document.getElementById("course-list");
+        clearNode(grid);
+        if (!state.courses.length) {
+          grid.appendChild(el("div", "", "还没有生成课程。请完成 Step 2 造课，或点击顶部“载入英语/语文示范课”。"));
+          return;
+        }
+        state.courses.forEach(function (c) {
+          var card = el("article", "course-card");
+          var tags = el("div", "");
+          tags.style.display = "flex";
+          tags.style.gap = "6px";
+          tags.style.flexWrap = "wrap";
+          tags.appendChild(el("span", "stamp", (c.stage || "") + " · " + (c.grade || "")));
+          tags.appendChild(el("span", "stamp stamp-green", SUBJECT_NAMES[c.subject] || c.subject));
+          card.appendChild(tags);
+
+          card.appendChild(el("strong", "", c.title));
+          var desc = el("div", "", "知识点 " + c.itemCount + " 条 · 实验室 " + c.labCount + " 组 · 测验 " + c.quizCount + " 题");
+          desc.style.fontSize = "13px";
+          desc.style.color = "var(--muted)";
+          card.appendChild(desc);
+
+          var acts = el("div", "");
+          acts.style.display = "flex";
+          acts.style.gap = "8px";
+          acts.style.flexWrap = "wrap";
+
+          var playLink = el("a", "btn btn-yellow", "立即试玩");
+          playLink.href = "/api/courses/preview?id=" + encodeURIComponent(c.courseId);
+          playLink.target = "_blank";
+          acts.appendChild(playLink);
+
+          var dlLink = el("a", "btn btn-blue", "下载 HTML");
+          dlLink.href = "/api/courses/download?id=" + encodeURIComponent(c.courseId);
+          acts.appendChild(dlLink);
+
+          var delBtn = el("button", "btn", "删除");
+          delBtn.type = "button";
+          delBtn.addEventListener("click", async function () {
+            try {
+              await apiJson("/api/courses?id=" + encodeURIComponent(c.courseId), { method: "DELETE" });
+              setStatus("已删除课程：" + c.title, "ok");
+              await loadCourses();
+              await refreshHealth();
+            } catch (err) {
+              setStatus("删除失败：" + err.message, "err");
+            }
+          });
+          acts.appendChild(delBtn);
+
+          card.appendChild(acts);
+          grid.appendChild(card);
+        });
+      }
+
+      async function loadCourses() {
+        try {
+          var res = await apiJson("/api/courses");
+          state.courses = res.courses || [];
+          renderCourses();
+        } catch (err) {
+          setStatus("加载课程列表失败：" + err.message, "err");
+        }
+      }
+
+      function initBindings() {
+        var fi = document.getElementById("file-input");
+        var dz = document.getElementById("upload-dropzone");
+        fi.addEventListener("change", function () { if (fi.files[0]) uploadFile(fi.files[0]); fi.value = ""; });
+        dz.addEventListener("dragover", function (ev) { ev.preventDefault(); dz.classList.add("dragover"); });
+        dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+        dz.addEventListener("drop", function (ev) {
+          ev.preventDefault();
+          dz.classList.remove("dragover");
+          if (ev.dataTransfer.files[0]) uploadFile(ev.dataTransfer.files[0]);
+        });
+
+        document.getElementById("btn-ingest-local").addEventListener("click", ingestLocalPath);
+        document.getElementById("local-file-path").addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") ingestLocalPath();
+        });
+        document.getElementById("btn-refresh-lib").addEventListener("click", loadLibrary);
+        document.getElementById("btn-refresh-courses").addEventListener("click", loadCourses);
+        document.getElementById("btn-chunks-all").addEventListener("click", function () {
+          document.querySelectorAll(".chunk-cb").forEach(function (c) { c.checked = true; });
+        });
+        document.getElementById("btn-chunks-none").addEventListener("click", function () {
+          document.querySelectorAll(".chunk-cb").forEach(function (c) { c.checked = false; });
+        });
+
+        var tabA = document.getElementById("tab-btn-a");
+        var tabB = document.getElementById("tab-btn-b");
+        var boxA = document.getElementById("channel-a-box");
+        var boxB = document.getElementById("channel-b-box");
+        tabA.addEventListener("click", function () {
+          tabA.classList.add("active"); tabB.classList.remove("active");
+          boxA.classList.remove("hidden"); boxB.classList.add("hidden");
+        });
+        tabB.addEventListener("click", function () {
+          tabB.classList.add("active"); tabA.classList.remove("active");
+          boxB.classList.remove("hidden"); boxA.classList.add("hidden");
+        });
+
+        document.getElementById("btn-forge-auto").addEventListener("click", async function (ev) {
+          var btn = ev.currentTarget;
+          btn.disabled = true;
+          setStatus("正在调用 Gemini 造课引擎解析教材切片，请耐心等待 10–40 秒…", "");
+          try {
+            var res = await apiJson("/api/forge/auto", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(gatherForgeParams())
+            });
+            setStatus("造课成功（生效模型：" + res.model + "）：已生成《" + res.course.title + "》！", "ok");
+            await loadCourses();
+            await refreshHealth();
+          } catch (err) {
+            setStatus("自动造课提示：" + err.message, "err");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.getElementById("btn-gen-prompt").addEventListener("click", async function () {
+          try {
+            var res = await apiJson("/api/forge/prompt", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(gatherForgeParams())
+            });
+            document.getElementById("prompt-output").value = res.combinedText || "";
+            setStatus("已拼装通道 B 提示词与教材原文（共 " + res.charCount + " 字），请点击“复制提示词”发给 NotebookLM！", "ok");
+          } catch (err) {
+            setStatus("生成提示词失败：" + err.message, "err");
+          }
+        });
+
+        document.getElementById("btn-copy-prompt").addEventListener("click", function () {
+          var txt = document.getElementById("prompt-output").value;
+          if (!txt) { setStatus("请先点击“1. 生成标准提示词”。", "err"); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              setStatus("提示词已复制到剪贴板，请去 NotebookLM / 豆包粘贴发送并取回 JSON！", "ok");
+            });
+          } else {
+            document.getElementById("prompt-output").select();
+            document.execCommand("copy");
+            setStatus("已选中并尝试复制到剪贴板。", "ok");
+          }
+        });
+
+        document.getElementById("btn-import-json").addEventListener("click", async function () {
+          var p = gatherForgeParams();
+          try {
+            var res = await apiJson("/api/forge/import", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                jsonText: document.getElementById("json-import-input").value,
+                subject: p.subject,
+                stage: p.stage,
+                grade: p.grade,
+                title: p.title
+              })
+            });
+            setStatus("导入编译成功！已入库课程《" + res.course.title + "》，可在下方点击“立即试玩”。", "ok");
+            await loadCourses();
+            await refreshHealth();
+          } catch (err) {
+            setStatus("JSON 校验失败：" + err.message, "err");
+          }
+        });
+
+        document.getElementById("btn-init-samples").addEventListener("click", async function () {
+          try {
+            await apiJson("/api/courses/init-samples", { method: "POST" });
+            setStatus("已载入《八年级英语 Unit 1》和《语文古诗文特训》两门示范课！", "ok");
+            await loadCourses();
+            await refreshHealth();
+          } catch (err) {
+            setStatus("载入示范课失败：" + err.message, "err");
+          }
+        });
+
+        document.getElementById("btn-build-portal").addEventListener("click", async function () {
+          try {
+            var res = await apiJson("/api/build", { method: "POST" });
+            document.getElementById("btn-open-dist").classList.remove("hidden");
+            var box = document.getElementById("build-result-box");
+            box.classList.remove("hidden");
+            box.textContent = "打包成功！共编译 " + res.courseCount + " 门离线复习网页至 " + res.indexPath + "。直接将该 dist 目录内的文件推送至 GitHub Pages 仓库，手机平板即可扫码访问。";
+            setStatus("静态学习门户打包完成（共 " + res.courseCount + " 门课程）！", "ok");
+            await loadCourses();
+            await refreshHealth();
+          } catch (err) {
+            setStatus("打包门户失败：" + err.message, "err");
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        initBindings();
+        refreshHealth();
+        loadLibrary();
+        loadCourses();
+      });
+    })();
+  </script>
+</body>
+</html>

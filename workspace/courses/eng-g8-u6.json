@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "courseId": "eng-g8-u6",
+    "title": "八年级英语上册 Unit 6 核心词汇与语法特训",
+    "subtitle": "精准掌握新学期目标规划、未来预测及一般将来时核心考点",
+    "subject": "english",
+    "stage": "初中",
+    "grade": "八年级上 · 英语",
+    "speechLang": "en-US",
+    "altSpeechLang": "en-GB",
+    "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P65-P75)",
+    "updatedAt": "2026-12-04T12:13:48"
+  },
+  "units": [
+    {
+      "id": "u6",
+      "name": "Unit 6 Plan for Yourself",
+      "pageRange": "P65-P69"
+    },
+    {
+      "id": "u7",
+      "name": "Unit 7 When Tomorrow Comes",
+      "pageRange": "P70-P75"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-001",
+      "unitId": "u6",
+      "page": 56,
+      "term": "resolution",
+      "phonetic": "/ˌrezəˈluːʃn/",
+      "syllables": "res·o·lu·tion",
+      "pos": "n.",
+      "meaning": "决定；决议",
+      "anchor": "resolve (v. 决定) + -tion (名词后缀)",
+      "example": "A resolution is a promise that you make to yourself.",
+      "exampleCn": "决心就是你对自己许下的诺言。",
+      "speechText": "resolution. A resolution is a promise that you make to yourself.",
+      "tags": [
+        "高频",
+        "核心",
+        "黑体词"
+      ]
+    },
+    {
+      "id": "item-002",
+      "unitId": "u6",
+      "page": 56,
+      "term": "stick to sth",
+      "phonetic": "/stɪk tuː stʌɪθ/",
+      "syllables": "stick to sth",
+      "pos": "phrase",
+      "meaning": "坚持；维持",
+      "anchor": "stick (粘贴/坚持) + to (介词，指向目标)",
+      "example": "It might be hard, but try to stick to your plan.",
+      "exampleCn": "这可能很难，但尽量坚持你的计划。",
+      "speechText": "stick to sth. It might be hard, but try to stick to your plan.",
+      "tags": [
+        "高频",
+        "核心",
+        "固定搭配"
+      ]
+    },
+    {
+      "id": "item-003",
+      "unitId": "u6",
+      "page": 56,
+      "term": "take up",
+      "phonetic": "/teɪk ʌp/",
+      "syllables": "take up",
+      "pos": "phrase",
+      "meaning": "开始学；开始从事",
+      "anchor": "动词短语：take 拿起 + up 向上，引申为开始培养兴趣/爱好",
+      "example": "People might decide they are going to take up a hobby.",
+      "exampleCn": "人们可能会决定开始培养一项爱好。",
+      "speechText": "take up. People might decide they are going to take up a hobby.",
+      "tags": [
+        "高频",
+        "核心",
+        "短语"
+      ]
+    },
+    {
+      "id": "item-004",
+      "unitId": "u6",
+      "page": 56,
+      "term": "be tired of",
+      "phonetic": "/biː ˈtaɪəd ɒv/",
+      "syllables": "be ti·red of",
+      "pos": "phrase",
+      "meaning": "对……感到厌倦",
+      "anchor": "tired (疲倦的/厌烦的) + of，后接名词或V-ing形式",
+      "example": "I am tired of doing the same thing every day.",
+      "exampleCn": "我厌倦了每天做同样的事情。",
+      "speechText": "be tired of. I am tired of doing the same thing every day.",
+      "tags": [
+        "高频",
+        "易错",
+        "短语"
+      ]
+    },
+    {
+      "id": "item-005",
+      "unitId": "u6",
+      "page": 56,
+      "term": "confident",
+      "phonetic": "/ˈkɒnfɪdənt/",
+      "syllables": "con·fi·dent",
+      "pos": "adj.",
+      "meaning": "自信的；肯定的",
+      "anchor": "con- (加强) + fid (信任/相信) + -ent (形容词后缀)",
+      "example": "Keep on practising and be confident in your abilities.",
+      "exampleCn": "坚持练习，对你的能力保持自信。",
+      "speechText": "confident. Keep on practising and be confident in your abilities.",
+      "tags": [
+        "高频",
+        "黑体词"
+      ]
+    },
+    {
+      "id": "item-006",
+      "unitId": "u6",
+      "page": 56,
+      "term": "engineer",
+      "phonetic": "/ˌendʒɪˈnɪə(r)/",
+      "syllables": "en·gi·neer",
+      "pos": "n.",
+      "meaning": "工程师；技师",
+      "anchor": "engine (发动机/机械) + -eer (从事……职业的人)",
+      "example": "He wants to be a computer engineer in the future.",
+      "exampleCn": "他将来想成为一名电脑工程师。",
+      "speechText": "engineer. He wants to be a computer engineer in the future.",
+      "tags": [
+        "核心",
+        "职业名词"
+      ]
+    },
+    {
+      "id": "item-007",
+      "unitId": "u7",
+      "page": 74,
+      "term": "simple future tense",
+      "phonetic": "/ˈsɪmpl ˈfjuːtʃə tens/",
+      "syllables": "sim·ple fu·ture tense",
+      "pos": "grammar",
+      "meaning": "一般将来时 (will / be going to)",
+      "anchor": "表示将来发生的动作或存在的状态，will无人称变化，后接动词原形",
+      "example": "There will be more people in cities.",
+      "exampleCn": "城市里会有更多的人。",
+      "speechText": "simple future tense. There will be more people in cities.",
+      "tags": [
+        "语法",
+        "核心考点"
+      ]
+    },
+    {
+      "id": "item-008",
+      "unitId": "u7",
+      "page": 71,
+      "term": "AI",
+      "phonetic": "/ˌeɪ ˈaɪ/",
+      "syllables": "A·I",
+      "pos": "n.",
+      "meaning": "人工智能 (= artificial intelligence)",
+      "anchor": "Artificial Intelligence 缩写，科技类高频热词",
+      "example": "AI and robots will take over boring work.",
+      "exampleCn": "人工智能和机器人将接管枯燥的工作。",
+      "speechText": "AI. AI and robots will take over boring work.",
+      "tags": [
+        "高频",
+        "科技词汇"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "title": "一般将来时 (will vs be going to) 逻辑门",
+      "desc": "辨析表示将来的两种主要句型及其应用场景",
+      "controls": [
+        {
+          "key": "tenseType",
+          "label": "选择将来时态结构",
+          "options": [
+            "will结构",
+            "be going to结构"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "tenseType": "will结构"
+          },
+          "formula": "will + 动词原形",
+          "explanation": "用于表示未经事先计划的意图、主观预测或说话时临时决定的动作。",
+          "example": "I think scientists will find a cure for cancer in 50 years.",
+          "pitfall": "误区：认为will只能用于主观预测，忽略了它也用于客观将来的事实。"
+        },
+        {
+          "when": {
+            "tenseType": "be going to结构"
+          },
+          "formula": "am/is/are going to + 动词原形",
+          "explanation": "用于表示已经计划、打算好的事情，或者有迹象表明即将发生的事。",
+          "example": "Look at the dark clouds. It is going to rain.",
+          "pitfall": "误区：be动词忘记随主语人称（am/is/are）发生变化。"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-001",
+      "type": "choice",
+      "prompt": "If you want to keep your New Year's resolutions, you should try your best to ____ your plan.",
+      "options": [
+        "take up",
+        "stick to",
+        "be tired of",
+        "make sure"
+      ],
+      "answer": "stick to",
+      "hint": "根据句意：保持决心需要“坚持”计划。",
+      "explanation": "stick to意为“坚持；维持”，符合语境；take up意为“开始从事”，be tired of意为“对……厌倦”，make sure意为“确保”。",
+      "itemId": "item-002",
+      "speechText": "If you want to keep your New Year's resolutions, you should try your best to ____ your plan."
+    },
+    {
+      "id": "quiz-002",
+      "type": "choice",
+      "prompt": "Look at those dark clouds! It ____ rain soon.",
+      "options": [
+        "will",
+        "is going to",
+        "is",
+        "was going to"
+      ],
+      "answer": "is going to",
+      "hint": "有客观迹象（乌云密布）表明即将发生某事。",
+      "explanation": "当有明确迹象表明某事将要发生时，通常用be going to表将来。",
+      "itemId": "item-007",
+      "speechText": "Look at those dark clouds! It ____ rain soon."
+    },
+    {
+      "id": "quiz-003",
+      "type": "dictation",
+      "prompt": "请拼写表示“决定；决议”的黑体名词：",
+      "speechText": "resolution",
+      "answer": "resolution",
+      "acceptableAnswers": [
+        "resolution"
+      ],
+      "hint": "r开头的10个字母的名词，动词形式为resolve。",
+      "explanation": "resolution意为决定、决议，属于Unit 6核心黑体词汇。",
+      "itemId": "item-001"
+    },
+    {
+      "id": "quiz-004",
+      "type": "dictation",
+      "prompt": "请默写“人工智能”的英文大写缩写：",
+      "speechText": "AI",
+      "answer": "AI",
+      "acceptableAnswers": [
+        "AI",
+        "A.I."
+      ],
+      "hint": "由两个大写字母组成，全称为Artificial Intelligence。",
+      "explanation": "AI是Artificial Intelligence的缩写，意为人工智能。",
+      "itemId": "item-008"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-001",
+      "title": "Unit 6 核心短语与其中文释义配对",
+      "pairs": [
+        {
+          "left": "stick to sth",
+          "right": "坚持；维持"
+        },
+        {
+          "left": "take up",
+          "right": "开始学；开始从事"
+        },
+        {
+          "left": "be tired of",
+          "right": "对……感到厌倦"
+        },
+        {
+          "left": "make sure",
+          "right": "确保；保证"
+        }
+      ]
+    }
+  ]
+}

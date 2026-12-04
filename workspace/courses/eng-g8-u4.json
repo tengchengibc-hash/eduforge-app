@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "courseId": "eng-g8-u4",
+    "title": "八年级英语上册 Unit 4 核心词汇与语法特训",
+    "subtitle": "精准掌握Unit 4动植物科普形容词最高级与Unit 5烹饪祈使句及顺序副词",
+    "subject": "english",
+    "stage": "初中",
+    "grade": "八年级上 · 英语",
+    "speechLang": "en-US",
+    "altSpeechLang": "en-GB",
+    "sourceDoc": "英语八年级上册（人教版）.pdf (PDF P43-P53)",
+    "updatedAt": "2026-12-04T12:13:19"
+  },
+  "units": [
+    {
+      "id": "u4",
+      "name": "Unit 4 Amazing Plants and Animals",
+      "pageRange": "P43-P49"
+    },
+    {
+      "id": "u5",
+      "name": "Unit 5 What a Delicious Meal!",
+      "pageRange": "P50-P53"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-001",
+      "unitId": "u4",
+      "page": 33,
+      "term": "bamboo",
+      "phonetic": "/bæmˈbuː/",
+      "syllables": "bam·boo",
+      "pos": "n.",
+      "meaning": "竹；竹子",
+      "anchor": "文化常识锚点：在中国文化中常被视为美德和坚韧的象征",
+      "example": "Bamboo seems to be a very popular plant in China.",
+      "exampleCn": "竹子在中国似乎是一种非常受欢迎的植物。",
+      "speechText": "bamboo. Bamboo seems to be a very popular plant in China.",
+      "tags": [
+        "高频",
+        "核心",
+        "名词"
+      ]
+    },
+    {
+      "id": "item-002",
+      "unitId": "u4",
+      "page": 33,
+      "term": "popular",
+      "phonetic": "/ˈpɒpjʊlə(r)/",
+      "syllables": "pop·u·lar",
+      "pos": "adj.",
+      "meaning": "广受欢迎的；流行的",
+      "anchor": "词缀衍生：popular -> popularity (n. 普及/流行)",
+      "example": "I think the most useful plant in the world is bamboo.",
+      "exampleCn": "我认为世界上最有用的植物是竹子。",
+      "speechText": "popular. I think the most useful plant in the world is bamboo.",
+      "tags": [
+        "高频",
+        "形容词"
+      ]
+    },
+    {
+      "id": "item-003",
+      "unitId": "u4",
+      "page": 34,
+      "term": "appear",
+      "phonetic": "/əˈpɪə(r)/",
+      "syllables": "ap·pear",
+      "pos": "v.",
+      "meaning": "出现；看来好像",
+      "anchor": "反义词：disappear (消失)；名词形式：appearance",
+      "example": "After the rain, some mushrooms appear in the garden.",
+      "exampleCn": "雨后，花园里出现了一些蘑菇。",
+      "speechText": "appear. After the rain, some mushrooms appear in the garden.",
+      "tags": [
+        "动词",
+        "核心"
+      ]
+    },
+    {
+      "id": "item-004",
+      "unitId": "u4",
+      "page": 35,
+      "term": "weigh",
+      "phonetic": "/weɪ/",
+      "syllables": "weigh",
+      "pos": "v.",
+      "meaning": "有……重；称重量",
+      "anchor": "名词形式：weight (重量)；句型 weigh up to (重达...)",
+      "example": "It can weigh as much as 200 tons.",
+      "exampleCn": "它的体重可达200吨。",
+      "speechText": "weigh. It can weigh as much as 200 tons.",
+      "tags": [
+        "核心",
+        "动词"
+      ]
+    },
+    {
+      "id": "item-005",
+      "unitId": "u4",
+      "page": 36,
+      "term": "connect",
+      "phonetic": "/kəˈnekt/",
+      "syllables": "con·nect",
+      "pos": "v.",
+      "meaning": "关联；连接",
+      "anchor": "固定搭配：be connected with/to 与……相连/相关",
+      "example": "We need each other to live, and bees are one of the best examples of this connection.",
+      "exampleCn": "我们需要彼此才能生存，蜜蜂就是这种联系的最佳例证之一。",
+      "speechText": "connect. We need each other to live, and bees are one of the best examples of this connection.",
+      "tags": [
+        "动词",
+        "高频"
+      ]
+    },
+    {
+      "id": "item-006",
+      "unitId": "u5",
+      "page": 51,
+      "term": "mash",
+      "phonetic": "/mæʃ/",
+      "syllables": "mash",
+      "pos": "v.",
+      "meaning": "捣碎；捣成泥",
+      "anchor": "烹饪常用词：mashed potatoes (土豆泥)",
+      "example": "Wash the potatoes and cut them into pieces, then mash the potatoes.",
+      "exampleCn": "把土豆洗干净并切成块，然后把土豆捣碎。",
+      "speechText": "mash. Wash the potatoes and cut them into pieces, then mash the potatoes.",
+      "tags": [
+        "动词",
+        "烹饪"
+      ]
+    },
+    {
+      "id": "item-007",
+      "unitId": "u5",
+      "page": 52,
+      "term": "blender",
+      "phonetic": "/ˈblendə(r)/",
+      "syllables": "blen·der",
+      "pos": "n.",
+      "meaning": "食物搅拌器",
+      "anchor": "词根拼写：blend (混合) + -er (工具名词后缀)",
+      "example": "Put the bananas and ice cream in the blender.",
+      "exampleCn": "把香蕉和冰淇淋放进搅拌机里。",
+      "speechText": "blender. Put the bananas and ice cream in the blender.",
+      "tags": [
+        "名词",
+        "厨房用具"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "title": "形容词/副词最高级变化与句型逻辑门",
+      "desc": "掌握Unit 4核心语法：三者或三者以上进行比较时的最高级规则。",
+      "controls": [
+        {
+          "key": "ruleType",
+          "label": "最高级变化规则",
+          "options": [
+            "单音节加est",
+            "辅音字母+y变i加est",
+            "多音节前加most"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "when": {
+            "ruleType": "单音节加est"
+          },
+          "formula": "the + adj./adv.-est (e.g., large -> the largest)",
+          "explanation": "蓝鲸是世界上最大的动物：The blue whale is the largest animal in the world.",
+          "example": "The blue whale is the largest and heaviest animal on earth.",
+          "pitfall": "注意最高级前面必须加定冠词 the。"
+        },
+        {
+          "when": {
+            "ruleType": "多音节前加most"
+          },
+          "formula": "the most + adj./adv. (e.g., useful -> the most useful)",
+          "explanation": "蜜蜂被科学家认为是地球上最重要的动物：bees are the most important animals on this planet.",
+          "example": "I think the most useful plant in the world is bamboo.",
+          "pitfall": "多音节形容词切勿在词尾直接加 -est。"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-001",
+      "type": "choice",
+      "prompt": "The blue whale is ____ animal in the world.",
+      "options": [
+        "largest",
+        "the largest",
+        "larger",
+        "more large"
+      ],
+      "answer": "the largest",
+      "hint": "三者及以上范围（in the world）进行比较且表最高程度，需用最高级并加the",
+      "explanation": "最高级前通常需要加定冠词the，表示‘最……的’。",
+      "itemId": "item-004",
+      "speechText": "The blue whale is ____ animal in the world."
+    },
+    {
+      "id": "quiz-002",
+      "type": "choice",
+      "prompt": "To make banana milk shake, put the bananas and ice cream in the ____.",
+      "options": [
+        "blender",
+        "pot",
+        "fan",
+        "bag"
+      ],
+      "answer": "blender",
+      "hint": "制作奶昔时用来混合食材的厨房电器",
+      "explanation": "根据教材听力原文，制作香蕉奶昔需要把香蕉和冰淇淋放进搅拌机(blender)中。",
+      "itemId": "item-007",
+      "speechText": "To make banana milk shake, put the bananas and ice cream in the ____."
+    },
+    {
+      "id": "quiz-003",
+      "type": "dictation",
+      "prompt": "请拼写出“广受欢迎的；流行的”对应的英语单词：",
+      "speechText": "popular",
+      "answer": "popular",
+      "acceptableAnswers": [
+        "popular"
+      ],
+      "hint": "7个字母的形容词，以p开头",
+      "explanation": "注意音节切分 pop·u·lar，不要漏掉字母o或u。",
+      "itemId": "item-002"
+    },
+    {
+      "id": "quiz-004",
+      "type": "dictation",
+      "prompt": "请拼写出“竹；竹子”对应的英语单词：",
+      "speechText": "bamboo",
+      "answer": "bamboo",
+      "acceptableAnswers": [
+        "bamboo"
+      ],
+      "hint": "双音节词，包含字母bb和oo",
+      "explanation": "注意双写字母b以及结尾的oo发/uː/音。",
+      "itemId": "item-001"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-001",
+      "title": "Unit 4 核心动植物词汇与释义配对",
+      "pairs": [
+        {
+          "left": "bamboo",
+          "right": "竹；竹子"
+        },
+        {
+          "left": "cheetah",
+          "right": "猎豹"
+        },
+        {
+          "left": "frog",
+          "right": "蛙；青蛙"
+        },
+        {
+          "left": "butterfly",
+          "right": "蝴蝶"
+        }
+      ]
+    },
+    {
+      "id": "match-002",
+      "title": "Unit 5 烹饪动作与厨房工具配对",
+      "pairs": [
+        {
+          "left": "mash",
+          "right": "捣碎；捣成泥"
+        },
+        {
+          "left": "blender",
+          "right": "食物搅拌器"
+        },
+        {
+          "left": "boil",
+          "right": "煮沸；烧开"
+        },
+        {
+          "left": "bake",
+          "right": "烘焙；烤"
+        }
+      ]
+    }
+  ]
+}
